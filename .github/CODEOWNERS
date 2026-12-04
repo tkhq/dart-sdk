@@ -1,0 +1,9 @@
+# CI workflows.
+/.github/workflows/ @tkhq/dependency-reviewers
+
+# Release scripts that CI runs (`tool/push_package_tags.dart` pushes package tags) and the Makefile targets CI calls.
+/tool/ @tkhq/dependency-reviewers
+/Makefile @tkhq/dependency-reviewers
+
+# This file also needs dependency reviewers, so that its rules cannot be removed without them.
+/.github/CODEOWNERS @tkhq/dependency-reviewers
