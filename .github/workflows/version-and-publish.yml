@@ -1,8 +1,7 @@
 name: Validate and Push Tags
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches:
       - main
 
@@ -10,8 +9,35 @@ permissions:
   contents: read
 
 jobs:
+  # Finds the merged `release/v*` PR whose merge commit is this push.
+  release-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      head_ref: ${{ steps.lookup.outputs.head_ref }}
+    steps:
+      - name: Find merged release PR
+        id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head_ref=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
+            --jq '[.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
+              .base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY and
+              (.head.ref | startswith("release/v"))) | .head.ref] | first // ""')
+          echo "head_ref=${head_ref}" >> "$GITHUB_OUTPUT"
+          if [[ -z "${head_ref}" ]]; then
+            echo "No merged release PR for ${GITHUB_SHA}; nothing to release."
+          else
+            echo "Release PR head ref: ${head_ref}"
+          fi
+
   build:
-    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'release/v')
+    needs: release-pr
+    if: needs.release-pr.outputs.head_ref != ''
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.extract-version.outputs.version }}
@@ -24,10 +50,12 @@ jobs:
 
       - name: Extract and validate version from branch name
         id: extract-version
+        env:
+          RELEASE_HEAD_REF: ${{ needs.release-pr.outputs.head_ref }}
         run: |
-          VERSION="${GITHUB_HEAD_REF#release/}"
+          VERSION="${RELEASE_HEAD_REF#release/}"
           if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Branch name does not match expected format release/vX.X.X (got: $GITHUB_HEAD_REF)"
+            echo "::error::Branch name does not match expected format release/vX.X.X (got: $RELEASE_HEAD_REF)"
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -80,7 +108,7 @@ jobs:
   push-package-tags:
     needs: prepare-release
     runs-on: ubuntu-latest
-    environment: production # require manual approval before pushing tags and triggering publishes
+    environment: production # requires `sdk-prod-reviewers` approval and a protected branch before pushing tags and triggering publishes
     permissions:
       contents: write # `tool/push_package_tags.dart` pushes tags with git
       actions: write # required for gh workflow run

@@ -29,6 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then
             echo "::error::workflow must run on a tag, got: $GITHUB_REF"
             exit 1
