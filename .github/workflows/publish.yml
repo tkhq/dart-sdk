@@ -9,6 +9,8 @@ permissions:
 jobs:
   publish:
     runs-on: package-deploy
+    # Each publish waits for approval in the `pub.dev` environment. pub.dev accepts a publish only from a job in this environment.
+    environment: pub.dev
     permissions:
       contents: read
       id-token: write # required for trusted publishers (OIDC)
