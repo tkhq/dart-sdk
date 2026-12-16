@@ -1,52 +1,12 @@
 import 'dart:math';
 import 'dart:typed_data';
+
+import 'package:pointycastle/export.dart';
 import 'package:turnkey_encoding/turnkey_encoding.dart';
+
 import 'constant.dart';
 import 'math.dart';
-import 'package:pointycastle/export.dart';
 import 'type.dart';
-import 'package:bs58/bs58.dart';
-
-/// Converts a [BigInt] to a hexadecimal string of a specified length.
-///
-/// Parameters:
-/// - [num]: The [BigInt] value to convert to hexadecimal.
-/// - [length]: The desired length of the resulting hexadecimal string.
-///
-/// Returns:
-/// - A zero-padded hexadecimal string representation of [num] with the specified [length].
-///
-/// Throws:
-/// - [ArgumentError]: If the hexadecimal representation of [num] exceeds the specified [length].
-String bigIntToHex(BigInt num, int length) {
-  final hexString = num.toRadixString(16);
-  if (hexString.length > length) {
-    throw ArgumentError(
-        'Number cannot fit in a hex string of $length characters');
-  }
-  return hexString.padLeft(length, '0');
-}
-
-/// Converts a [BigInt] to a fixed-length [Uint8List].
-///
-/// Parameters:
-/// - [value]: The [BigInt] to convert.
-/// - [length]: The desired length of the resulting [Uint8List], in bytes.
-///
-/// Returns:
-/// - A [Uint8List] of the specified length representing the [BigInt] value.
-///
-/// Throws:
-/// - [ArgumentError]: If the [value] cannot be represented within the specified [length].
-Uint8List bigIntToFixedLength(BigInt value, int length) {
-  final bytes =
-      value.toUnsigned(8 * length).toRadixString(16).padLeft(length * 2, '0');
-  final result = Uint8List(length);
-  for (int i = 0; i < length; i++) {
-    result[i] = int.parse(bytes.substring(i * 2, i * 2 + 2), radix: 16);
-  }
-  return result;
-}
 
 /// Accepts a public key `Uint8List` and returns a `Uint8List` with the compressed version of the public key.
 ///
@@ -122,195 +82,11 @@ Uint8List uncompressRawPublicKey(Uint8List rawPublicKey) {
   return uint8ArrayFromHexString(uncompressedHexString);
 }
 
-/// Decodes a private key based on the specified format.
-///
-/// Parameters:
-/// - [privateKey]: The private key to decode.
-/// - [keyFormat]: The format of the private key (e.g., "SOLANA", "HEXADECIMAL").
-///
-/// Returns:
-/// - A [Uint8List] representing the decoded private key.
-///
-/// Throws:
-/// - [Exception]: If the key length is invalid for the "SOLANA" format.
-Uint8List decodeKey(String privateKey, String keyFormat) {
-  switch (keyFormat) {
-    case "SOLANA":
-      final decodedKeyBytes = base58.decode(privateKey);
-      if (decodedKeyBytes.length != 64) {
-        throw Exception(
-            'Invalid key length. Expected 64 bytes. Got ${decodedKeyBytes.length}.');
-      }
-      return Uint8List.fromList(decodedKeyBytes.sublist(0, 32));
-    case "HEXADECIMAL":
-      if (privateKey.startsWith("0x")) {
-        return uint8ArrayFromHexString(privateKey.substring(2));
-      }
-      return uint8ArrayFromHexString(privateKey);
-    default:
-      print('Invalid key format: $keyFormat. Defaulting to HEXADECIMAL.');
-      if (privateKey.startsWith("0x")) {
-        return uint8ArrayFromHexString(privateKey.substring(2));
-      }
-      return uint8ArrayFromHexString(privateKey);
-  }
-}
-
-// Encrypts data using AES-GCM.
-///
-/// - [plainTextData]: The plaintext data to encrypt.
-/// - [key]: The encryption key (16, 24, or 32 bytes).
-/// - [iv]: The 12-byte initialization vector for AES-GCM.
-/// - [aad]: Additional authenticated data (optional).
-///
-/// Returns the ciphertext + 16-byte tag as a single Uint8List.
-Uint8List aesGcmEncrypt(
-  Uint8List plainTextData,
-  Uint8List key,
-  Uint8List iv, [
-  Uint8List? aad,
-]) {
-  final cipher = GCMBlockCipher(AESEngine());
-  final aeadParams = AEADParameters(
-    KeyParameter(key),
-    128,
-    iv,
-    aad ?? Uint8List(0),
-  );
-
-  cipher.init(true, aeadParams);
-  return cipher.process(plainTextData);
-}
-
-/// Decrypts data using AES-GCM.
-///
-/// - [encryptedData]: The ciphertext + 16-byte tag as a single Uint8List.
-/// - [key]: The encryption key (16, 24, or 32 bytes).
-/// - [iv]: The 12-byte initialization vector for AES-GCM.
-/// - [aad]: Additional authenticated data (optional).
-///
-/// Returns:
-/// - The decrypted plaintext as a `Uint8List`.
-Uint8List aesGcmDecrypt(
-  Uint8List encryptedData,
-  Uint8List key,
-  Uint8List iv, [
-  Uint8List? aad,
-]) {
-  final cipher = GCMBlockCipher(AESEngine());
-  final aeadParams = AEADParameters(
-    KeyParameter(key),
-    128,
-    iv,
-    aad ?? Uint8List(0),
-  );
-
-  cipher.init(false, aeadParams);
-
-  try {
-    return cipher.process(encryptedData);
-  } catch (e) {
-    throw Exception('AES-GCM decryption failed: $e');
-  }
-}
-
-/// Build labeled info for HKDF operations.
-///
-/// - [label]: The label to use as a `Uint8List`.
-/// - [info]: Additional information as a `Uint8List`.
-/// - [suiteId]: The suite identifier as a `Uint8List`.
-/// - [len]: The output length.
-///
-/// Returns a `Uint8List` containing the labeled info.
-Uint8List buildLabeledInfo(
-  Uint8List label,
-  Uint8List info,
-  Uint8List suiteId,
-  int len,
-) {
-  const suiteIdStartIndex =
-      9; // first two are reserved for length bytes (unused in this case), the next 7 are for the HPKE_VERSION, then the suiteId starts at 9
-  final result = Uint8List(
-      suiteIdStartIndex + suiteId.length + label.length + info.length);
-
-  // this isn’t an error, we’re starting at index 2 because the first two bytes should be 0. See <https://github.com/dajiaji/hpke-js/blob/1e7fb1372fbcdb6d06bf2f4fa27ff676329d633e/src/kdfs/hkdf.ts#L41> for reference.
-  result[0] = 0;
-  result[1] = len;
-
-  result.setRange(2, suiteIdStartIndex, HPKE_VERSION);
-
-  result.setRange(
-      suiteIdStartIndex, suiteIdStartIndex + suiteId.length, suiteId);
-
-  final labelStartIndex = suiteIdStartIndex + suiteId.length;
-  result.setRange(labelStartIndex, labelStartIndex + label.length, label);
-
-  final infoStartIndex = labelStartIndex + label.length;
-  result.setRange(infoStartIndex, infoStartIndex + info.length, info);
-
-  return result;
-}
-
-/// Build labeled Initial Key Material (IKM).
-///
-/// - [label]: The label to use.
-/// - [ikm]: The input key material.
-/// - [suiteId]: The suite identifier.
-///
-/// Returns a `Uint8List` representing the labeled IKM.
-Uint8List buildLabeledIkm(Uint8List label, Uint8List ikm, Uint8List suiteId) {
-  final combinedLength =
-      HPKE_VERSION.length + suiteId.length + label.length + ikm.length;
-  final ret = Uint8List(combinedLength);
-  var offset = 0;
-
-  ret.setRange(offset, offset + HPKE_VERSION.length, HPKE_VERSION);
-  offset += HPKE_VERSION.length;
-
-  ret.setRange(offset, offset + suiteId.length, suiteId);
-  offset += suiteId.length;
-
-  ret.setRange(offset, offset + label.length, label);
-  offset += label.length;
-
-  ret.setRange(offset, offset + ikm.length, ikm);
-
-  return ret;
-}
-
-/// Creates additional associated data (AAD) for AES-GCM decryption.
-///
-/// - [senderPubBuf]: A `Uint8List` representing the sender's public key.
-/// - [receiverPubBuf]: A `Uint8List` representing the receiver's public key.
-///
-/// Returns:
-/// - A `Uint8List` containing the concatenation of the sender and receiver public keys.
-Uint8List buildAdditionalAssociatedData(
-    Uint8List senderPubBuf, Uint8List receiverPubBuf) {
-  return Uint8List.fromList([...senderPubBuf, ...receiverPubBuf]);
-}
-
-/// Generate a Key Encapsulation Mechanism (KEM) context.
-///
-/// - [encappedKeyBuf]: The encapsulated key buffer as a `Uint8List`.
-/// - [publicKey]: The public key as a hexadecimal string.
-///
-/// Returns a `Uint8List` representing the KEM context.
-Uint8List getKemContext(Uint8List encappedKeyBuf, String publicKey) {
-  final publicKeyArray = uint8ArrayFromHexString(publicKey);
-
-  final kemContext = Uint8List(encappedKeyBuf.length + publicKeyArray.length);
-  kemContext.setRange(0, encappedKeyBuf.length, encappedKeyBuf);
-  kemContext.setRange(encappedKeyBuf.length, kemContext.length, publicKeyArray);
-
-  return kemContext;
-}
-
 /// Generates a P-256 key pair.
 ///
-/// Returns:
-/// - A `KeyPair` object containing the private key, compressed public key, and uncompressed public key as hex strings.
-KeyPair generateP256KeyPair() {
+/// Returns a [P256KeyPair]. [P256KeyPair.publicKey] is compressed.
+/// [P256KeyPair.publicKeyUncompressed] is the SEC1 `04 || x || y` form.
+P256KeyPair generateP256KeyPair() {
   final random = Random.secure();
   final privateKey = Uint8List(32);
   for (int i = 0; i < 32; i++) {
@@ -321,7 +97,7 @@ KeyPair generateP256KeyPair() {
   final publicKeyUncompressed =
       uint8ArrayToHexString(uncompressRawPublicKey(publicKey));
 
-  return KeyPair(
+  return P256KeyPair(
     privateKey: uint8ArrayToHexString(privateKey),
     publicKey: uint8ArrayToHexString(publicKey),
     publicKeyUncompressed: publicKeyUncompressed,

@@ -2,9 +2,159 @@ import 'dart:typed_data';
 import 'package:turnkey_encoding/turnkey_encoding.dart';
 
 import 'constant.dart';
-import 'crypto.dart';
+import 'p256.dart';
 import 'package:pointycastle/export.dart';
 import 'dart:convert';
+
+// Encrypts data using AES-GCM.
+///
+/// - [plainTextData]: The plaintext data to encrypt.
+/// - [key]: The encryption key (16, 24, or 32 bytes).
+/// - [iv]: The 12-byte initialization vector for AES-GCM.
+/// - [aad]: Additional authenticated data (optional).
+///
+/// Returns the ciphertext + 16-byte tag as a single Uint8List.
+Uint8List aesGcmEncrypt(
+  Uint8List plainTextData,
+  Uint8List key,
+  Uint8List iv, [
+  Uint8List? aad,
+]) {
+  final cipher = GCMBlockCipher(AESEngine());
+  final aeadParams = AEADParameters(
+    KeyParameter(key),
+    128,
+    iv,
+    aad ?? Uint8List(0),
+  );
+
+  cipher.init(true, aeadParams);
+  return cipher.process(plainTextData);
+}
+
+/// Decrypts data using AES-GCM.
+///
+/// - [encryptedData]: The ciphertext + 16-byte tag as a single Uint8List.
+/// - [key]: The encryption key (16, 24, or 32 bytes).
+/// - [iv]: The 12-byte initialization vector for AES-GCM.
+/// - [aad]: Additional authenticated data (optional).
+///
+/// Returns:
+/// - The decrypted plaintext as a `Uint8List`.
+Uint8List aesGcmDecrypt(
+  Uint8List encryptedData,
+  Uint8List key,
+  Uint8List iv, [
+  Uint8List? aad,
+]) {
+  final cipher = GCMBlockCipher(AESEngine());
+  final aeadParams = AEADParameters(
+    KeyParameter(key),
+    128,
+    iv,
+    aad ?? Uint8List(0),
+  );
+
+  cipher.init(false, aeadParams);
+
+  try {
+    return cipher.process(encryptedData);
+  } catch (e) {
+    throw Exception('AES-GCM decryption failed: $e');
+  }
+}
+
+/// Build labeled info for HKDF operations.
+///
+/// - [label]: The label to use as a `Uint8List`.
+/// - [info]: Additional information as a `Uint8List`.
+/// - [suiteId]: The suite identifier as a `Uint8List`.
+/// - [len]: The output length.
+///
+/// Returns a `Uint8List` containing the labeled info.
+Uint8List buildLabeledInfo(
+  Uint8List label,
+  Uint8List info,
+  Uint8List suiteId,
+  int len,
+) {
+  const suiteIdStartIndex =
+      9; // first two are reserved for length bytes (unused in this case), the next 7 are for the HPKE_VERSION, then the suiteId starts at 9
+  final result = Uint8List(
+      suiteIdStartIndex + suiteId.length + label.length + info.length);
+
+  // this isn’t an error, we’re starting at index 2 because the first two bytes should be 0. See <https://github.com/dajiaji/hpke-js/blob/1e7fb1372fbcdb6d06bf2f4fa27ff676329d633e/src/kdfs/hkdf.ts#L41> for reference.
+  result[0] = 0;
+  result[1] = len;
+
+  result.setRange(2, suiteIdStartIndex, HPKE_VERSION);
+
+  result.setRange(
+      suiteIdStartIndex, suiteIdStartIndex + suiteId.length, suiteId);
+
+  final labelStartIndex = suiteIdStartIndex + suiteId.length;
+  result.setRange(labelStartIndex, labelStartIndex + label.length, label);
+
+  final infoStartIndex = labelStartIndex + label.length;
+  result.setRange(infoStartIndex, infoStartIndex + info.length, info);
+
+  return result;
+}
+
+/// Build labeled Initial Key Material (IKM).
+///
+/// - [label]: The label to use.
+/// - [ikm]: The input key material.
+/// - [suiteId]: The suite identifier.
+///
+/// Returns a `Uint8List` representing the labeled IKM.
+Uint8List buildLabeledIkm(Uint8List label, Uint8List ikm, Uint8List suiteId) {
+  final combinedLength =
+      HPKE_VERSION.length + suiteId.length + label.length + ikm.length;
+  final ret = Uint8List(combinedLength);
+  var offset = 0;
+
+  ret.setRange(offset, offset + HPKE_VERSION.length, HPKE_VERSION);
+  offset += HPKE_VERSION.length;
+
+  ret.setRange(offset, offset + suiteId.length, suiteId);
+  offset += suiteId.length;
+
+  ret.setRange(offset, offset + label.length, label);
+  offset += label.length;
+
+  ret.setRange(offset, offset + ikm.length, ikm);
+
+  return ret;
+}
+
+/// Creates additional associated data (AAD) for AES-GCM decryption.
+///
+/// - [senderPubBuf]: A `Uint8List` representing the sender's public key.
+/// - [receiverPubBuf]: A `Uint8List` representing the receiver's public key.
+///
+/// Returns:
+/// - A `Uint8List` containing the concatenation of the sender and receiver public keys.
+Uint8List buildAdditionalAssociatedData(
+    Uint8List senderPubBuf, Uint8List receiverPubBuf) {
+  return Uint8List.fromList([...senderPubBuf, ...receiverPubBuf]);
+}
+
+/// Generate a Key Encapsulation Mechanism (KEM) context.
+///
+/// - [encappedKeyBuf]: The encapsulated key buffer as a `Uint8List`.
+/// - [publicKey]: The public key as a hexadecimal string.
+///
+/// Returns a `Uint8List` representing the KEM context.
+Uint8List getKemContext(Uint8List encappedKeyBuf, String publicKey) {
+  final publicKeyArray = uint8ArrayFromHexString(publicKey);
+
+  final kemContext = Uint8List(encappedKeyBuf.length + publicKeyArray.length);
+  kemContext.setRange(0, encappedKeyBuf.length, encappedKeyBuf);
+  kemContext.setRange(encappedKeyBuf.length, kemContext.length, publicKeyArray);
+
+  return kemContext;
+}
 
 Uint8List hmacSha256(Uint8List key, Uint8List data) {
   final hmac = HMac(SHA256Digest(), 64);
