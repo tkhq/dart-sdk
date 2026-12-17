@@ -5,20 +5,45 @@ on:
 
 permissions:
   contents: read
-  id-token: write # required for trusted publishers (OIDC)
 
 jobs:
   publish:
     runs-on: package-deploy
+    permissions:
+      contents: read
+      id-token: write # required for trusted publishers (OIDC)
 
     steps:
       - name: Validate caller
+        env:
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
         run: |
-          if [[ "${{ github.triggering_actor }}" != "github-actions[bot]" ]]; then
-            echo "Error: workflow must be triggered by github-actions[bot], got: ${{ github.triggering_actor }}"
+          if [[ "$TRIGGERING_ACTOR" != "github-actions[bot]" ]]; then
+            echo "Error: workflow must be triggered by github-actions[bot], got: $TRIGGERING_ACTOR"
             exit 1
           fi
-          echo "Caller validated: ${{ github.triggering_actor }}"
+          echo "Caller validated: $TRIGGERING_ACTOR"
+
+      # Requires a tag ref whose commit is on `main`.
+      - name: Verify tag is on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/tags/* ]]; then
+            echo "::error::workflow must run on a tag, got: $GITHUB_REF"
+            exit 1
+          fi
+          STATUS=$(curl -fsSL \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...main" \
+            | jq -r '.status')
+          if [[ "$STATUS" != "identical" && "$STATUS" != "ahead" ]]; then
+            echo "::error::${GITHUB_REF} at ${GITHUB_SHA} is not on main (compare status: ${STATUS})"
+            exit 1
+          fi
+          echo "Tag commit ${GITHUB_SHA} is on main"
 
       - name: Parse package info from tag
         id: parse
@@ -36,13 +61,16 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
 
       - name: Resolve package directory
         id: resolve-dir
+        env:
+          PKG_NAME: ${{ steps.parse.outputs.package }}
         run: |
-          PKG_DIR=$(grep -rl "^name: ${{ steps.parse.outputs.package }}$" packages/*/pubspec.yaml | head -1 | xargs dirname)
+          PKG_DIR=$(grep -rl "^name: ${PKG_NAME}$" packages/*/pubspec.yaml | head -1 | xargs dirname)
           if [ -z "$PKG_DIR" ]; then
-            echo "::error::Could not find directory for package ${{ steps.parse.outputs.package }}"
+            echo "::error::Could not find directory for package ${PKG_NAME}"
             exit 1
           fi
           echo "dir=$PKG_DIR" >> $GITHUB_OUTPUT
@@ -57,10 +85,12 @@ jobs:
         run: flutter pub get
 
       - name: Verify package version matches tag
+        env:
+          TAG_VERSION: ${{ steps.parse.outputs.version }}
         run: |
           PUBSPEC_VERSION=$(grep -E "^version:" pubspec.yaml | sed 's/version: *//')
-          if [ "$PUBSPEC_VERSION" != "${{ steps.parse.outputs.version }}" ]; then
-            echo "Version mismatch: pubspec.yaml has $PUBSPEC_VERSION but tag is ${{ steps.parse.outputs.version }}"
+          if [ "$PUBSPEC_VERSION" != "$TAG_VERSION" ]; then
+            echo "Version mismatch: pubspec.yaml has $PUBSPEC_VERSION but tag is $TAG_VERSION"
             exit 1
           fi
           echo "Version verified: $PUBSPEC_VERSION"
