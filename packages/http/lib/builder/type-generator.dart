@@ -866,6 +866,23 @@ String generateApiTypes(Map<String, dynamic> swagger, String prefix) {
   return b.toString();
 }
 
+Iterable<String> _referencedDefinitions(Object? schema) sync* {
+  if (schema is Map) {
+    final ref = schema[r'$ref'];
+    const prefix = '#/definitions/';
+    if (ref is String && ref.startsWith(prefix)) {
+      yield ref.substring(prefix.length);
+    }
+    for (final value in schema.values) {
+      yield* _referencedDefinitions(value);
+    }
+  } else if (schema is List) {
+    for (final item in schema) {
+      yield* _referencedDefinitions(item);
+    }
+  }
+}
+
 void generateTypesFromSwagger() {
   final swaggerMain =
       jsonDecode(File(swaggerPath).readAsStringSync()) as Map<String, dynamic>;
@@ -876,7 +893,15 @@ void generateTypesFromSwagger() {
 
   // ----- DEFINITIONS (Enums + Classes) -----
   out.writeln('// --- Base definitions ---');
-  final defs = (swaggerMain['definitions'] as Map).cast<String, dynamic>();
+  // `generateApiTypes` handles proxy request and response shapes separately.
+  // Add only models referenced within proxy definitions, keeping shared public types.
+  final proxyDefs = swaggerAuth['definitions'] as Map<String, dynamic>;
+  final defs = Map<String, dynamic>.of(swaggerMain['definitions']);
+  for (final name in _referencedDefinitions(proxyDefs)) {
+    if (proxyDefs.containsKey(name)) {
+      defs.putIfAbsent(name, () => proxyDefs[name]);
+    }
+  }
 
   // Emit enums first so classes can reference them
   for (final entry in defs.entries) {

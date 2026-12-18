@@ -32,6 +32,9 @@ jobs:
       - name: Run codegen
         run: make -C packages/http generate
 
+      - name: Analyze generated HTTP models
+        run: dart analyze packages/http/lib/__generated__/models.dart
+
       - name: Format
         run: dart format .
 
