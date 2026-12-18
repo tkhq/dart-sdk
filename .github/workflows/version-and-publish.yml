@@ -79,8 +79,6 @@ jobs:
 
       - name: Setup Flutter
         uses: ./.github/actions/setup-flutter
-        with:
-          channel: stable
 
       - name: Install dependencies
         run: flutter pub get
@@ -126,8 +124,6 @@ jobs:
 
       - name: Setup Flutter
         uses: ./.github/actions/setup-flutter
-        with:
-          channel: stable
 
       - name: Configure Git User
         run: |
