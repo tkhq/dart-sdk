@@ -1,0 +1,34 @@
+name: "Setup Flutter"
+description: "Install the Flutter toolchain"
+
+inputs:
+  channel:
+    description: "Flutter release channel"
+    required: false
+    default: "stable"
+  flutter-version:
+    description: "Flutter version tag. Empty uses the channel branch."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Install Flutter
+      env:
+        CHANNEL: ${{ inputs.channel }}
+        FLUTTER_VERSION: ${{ inputs.flutter-version }}
+      run: |
+        set -euo pipefail
+        ref="${FLUTTER_VERSION:-$CHANNEL}"
+        flutter_home="${RUNNER_TOOL_CACHE}/flutter-${ref}"
+        git clone --depth 1 --branch "$ref" https://github.com/flutter/flutter.git "$flutter_home"
+        git config --global --add safe.directory "$flutter_home"
+        echo "$flutter_home/bin" >> "$GITHUB_PATH"
+        echo "FLUTTER_SUPPRESS_ANALYTICS=true" >> "$GITHUB_ENV"
+      shell: bash
+
+    - name: Show Flutter version
+      run: flutter --version
+      shell: bash
