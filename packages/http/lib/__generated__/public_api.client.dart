@@ -170,6 +170,39 @@ class TurnkeyClient {
     return result;
   }
 
+  /// For each policy in an organization, report whether it is currently active based on the enclave's trusted timestamp and the policy's time window (if any). Policies without a time field are always active.
+  ///
+  /// Sign the provided `TGetActivePoliciesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_active_policies).
+  ///
+  /// See also: `stampGetActivePolicies`.
+
+  Future<TGetActivePoliciesResponse> getActivePolicies({
+    required TGetActivePoliciesBody input,
+  }) async {
+    return await request<TGetActivePoliciesBody, TGetActivePoliciesResponse>(
+        "/public/v1/query/get_active_policies",
+        input,
+        (json) => TGetActivePoliciesResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetActivePoliciesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetActivePolicies`.
+
+  Future<TSignedRequest> stampGetActivePolicies({
+    required TGetActivePoliciesBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_active_policies';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Get details about an activity.
   ///
   /// Sign the provided `TGetActivityBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_activity).
@@ -269,7 +302,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Get live runtime status for a TVC App from the cluster.
+  /// Get live runtime status for a TVC app from the cluster.
   ///
   /// Sign the provided `TGetAppStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_app_status).
   ///
@@ -368,7 +401,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Get the boot proof for a given ephemeral key.
+  /// Get the Boot Proof for a given ephemeral key.
   ///
   /// Sign the provided `TGetBootProofBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_boot_proof).
   ///
@@ -391,6 +424,179 @@ class TurnkeyClient {
     required TGetBootProofBody input,
   }) async {
     final fullUrl = '${config.baseUrl}/public/v1/query/get_boot_proof';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a fee claim by its claim_request_id.
+  ///
+  /// Sign the provided `TGetClaimEarnFeesStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_claim_earn_fees_status).
+  ///
+  /// See also: `stampGetClaimEarnFeesStatus`.
+
+  Future<TGetClaimEarnFeesStatusResponse> getClaimEarnFeesStatus({
+    required TGetClaimEarnFeesStatusBody input,
+  }) async {
+    return await request<TGetClaimEarnFeesStatusBody,
+            TGetClaimEarnFeesStatusResponse>(
+        "/public/v1/query/get_claim_earn_fees_status",
+        input,
+        (json) => TGetClaimEarnFeesStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetClaimEarnFeesStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetClaimEarnFeesStatus`.
+
+  Future<TSignedRequest> stampGetClaimEarnFeesStatus({
+    required TGetClaimEarnFeesStatusBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_claim_earn_fees_status';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a rewards claim by its claim_request_id.
+  ///
+  /// Sign the provided `TGetEarnClaimRewardsStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_earn_claim_rewards_status).
+  ///
+  /// See also: `stampGetEarnClaimRewardsStatus`.
+
+  Future<TGetEarnClaimRewardsStatusResponse> getEarnClaimRewardsStatus({
+    required TGetEarnClaimRewardsStatusBody input,
+  }) async {
+    return await request<TGetEarnClaimRewardsStatusBody,
+            TGetEarnClaimRewardsStatusResponse>(
+        "/public/v1/query/get_earn_claim_rewards_status",
+        input,
+        (json) => TGetEarnClaimRewardsStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetEarnClaimRewardsStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetEarnClaimRewardsStatus`.
+
+  Future<TSignedRequest> stampGetEarnClaimRewardsStatus({
+    required TGetEarnClaimRewardsStatusBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_earn_claim_rewards_status';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a wrapper deployment by its deploy_request_id.
+  ///
+  /// Sign the provided `TGetEarnDeployStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_earn_deploy_status).
+  ///
+  /// See also: `stampGetEarnDeployStatus`.
+
+  Future<TGetEarnDeployStatusResponse> getEarnDeployStatus({
+    required TGetEarnDeployStatusBody input,
+  }) async {
+    return await request<TGetEarnDeployStatusBody,
+            TGetEarnDeployStatusResponse>(
+        "/public/v1/query/get_earn_deploy_status",
+        input,
+        (json) => TGetEarnDeployStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetEarnDeployStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetEarnDeployStatus`.
+
+  Future<TSignedRequest> stampGetEarnDeployStatus({
+    required TGetEarnDeployStatusBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_earn_deploy_status';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a deposit by its deposit_request_id (for the async/sponsored deposit path).
+  ///
+  /// Sign the provided `TGetEarnDepositStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_earn_deposit_status).
+  ///
+  /// See also: `stampGetEarnDepositStatus`.
+
+  Future<TGetEarnDepositStatusResponse> getEarnDepositStatus({
+    required TGetEarnDepositStatusBody input,
+  }) async {
+    return await request<TGetEarnDepositStatusBody,
+            TGetEarnDepositStatusResponse>(
+        "/public/v1/query/get_earn_deposit_status",
+        input,
+        (json) => TGetEarnDepositStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetEarnDepositStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetEarnDepositStatus`.
+
+  Future<TSignedRequest> stampGetEarnDepositStatus({
+    required TGetEarnDepositStatusBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_earn_deposit_status';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a withdrawal by its withdraw_request_id.
+  ///
+  /// Sign the provided `TGetEarnWithdrawStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_earn_withdraw_status).
+  ///
+  /// See also: `stampGetEarnWithdrawStatus`.
+
+  Future<TGetEarnWithdrawStatusResponse> getEarnWithdrawStatus({
+    required TGetEarnWithdrawStatusBody input,
+  }) async {
+    return await request<TGetEarnWithdrawStatusBody,
+            TGetEarnWithdrawStatusResponse>(
+        "/public/v1/query/get_earn_withdraw_status",
+        input,
+        (json) => TGetEarnWithdrawStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetEarnWithdrawStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetEarnWithdrawStatus`.
+
+  Future<TSignedRequest> stampGetEarnWithdrawStatus({
+    required TGetEarnWithdrawStatusBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_earn_withdraw_status';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -434,7 +640,75 @@ class TurnkeyClient {
     );
   }
 
-  /// Get the latest boot proof for a given enclave app name.
+  /// Preview the provider's current price for a swap without creating an activity. The quote is not binding and has no quote ID: a market swap executed later fetches its own quote, so its price can differ.
+  ///
+  /// Sign the provided `TGetIndicativeSwapQuoteBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_indicative_swap_quote).
+  ///
+  /// See also: `stampGetIndicativeSwapQuote`.
+
+  Future<TGetIndicativeSwapQuoteResponse> getIndicativeSwapQuote({
+    required TGetIndicativeSwapQuoteBody input,
+  }) async {
+    return await request<TGetIndicativeSwapQuoteBody,
+            TGetIndicativeSwapQuoteResponse>(
+        "/public/v1/query/get_indicative_swap_quote",
+        input,
+        (json) => TGetIndicativeSwapQuoteResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetIndicativeSwapQuoteBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetIndicativeSwapQuote`.
+
+  Future<TSignedRequest> stampGetIndicativeSwapQuote({
+    required TGetIndicativeSwapQuoteBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_indicative_swap_quote';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get one IP allowlist policy. public_key is required for an API key policy and absent for an organization policy.
+  ///
+  /// Sign the provided `TGetIpAllowlistBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_ip_allowlist).
+  ///
+  /// See also: `stampGetIpAllowlist`.
+
+  Future<TGetIpAllowlistResponse> getIpAllowlist({
+    required TGetIpAllowlistBody input,
+  }) async {
+    return await request<TGetIpAllowlistBody, TGetIpAllowlistResponse>(
+        "/public/v1/query/get_ip_allowlist",
+        input,
+        (json) => TGetIpAllowlistResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetIpAllowlistBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetIpAllowlist`.
+
+  Future<TSignedRequest> stampGetIpAllowlist({
+    required TGetIpAllowlistBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_ip_allowlist';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get the latest Boot Proof for a given enclave app name.
   ///
   /// Sign the provided `TGetLatestBootProofBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_latest_boot_proof).
   ///
@@ -457,6 +731,105 @@ class TurnkeyClient {
     required TGetLatestBootProofBody input,
   }) async {
     final fullUrl = '${config.baseUrl}/public/v1/query/get_latest_boot_proof';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get all MFA policies for a user.
+  ///
+  /// Sign the provided `TGetMfaPoliciesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_mfa_policies).
+  ///
+  /// See also: `stampGetMfaPolicies`.
+
+  Future<TGetMfaPoliciesResponse> getMfaPolicies({
+    required TGetMfaPoliciesBody input,
+  }) async {
+    return await request<TGetMfaPoliciesBody, TGetMfaPoliciesResponse>(
+        "/public/v1/query/get_mfa_policies",
+        input,
+        (json) => TGetMfaPoliciesResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetMfaPoliciesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetMfaPolicies`.
+
+  Future<TSignedRequest> stampGetMfaPolicies({
+    required TGetMfaPoliciesBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_mfa_policies';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get a single MFA policy for a user.
+  ///
+  /// Sign the provided `TGetMfaPolicyBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_mfa_policy).
+  ///
+  /// See also: `stampGetMfaPolicy`.
+
+  Future<TGetMfaPolicyResponse> getMfaPolicy({
+    required TGetMfaPolicyBody input,
+  }) async {
+    return await request<TGetMfaPolicyBody, TGetMfaPolicyResponse>(
+        "/public/v1/query/get_mfa_policy",
+        input,
+        (json) => TGetMfaPolicyResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetMfaPolicyBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetMfaPolicy`.
+
+  Future<TSignedRequest> stampGetMfaPolicy({
+    required TGetMfaPolicyBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_mfa_policy';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get the MFA status of an activity for a specific user or all voting users.
+  ///
+  /// Sign the provided `TGetMfaStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_mfa_status).
+  ///
+  /// See also: `stampGetMfaStatus`.
+
+  Future<TGetMfaStatusResponse> getMfaStatus({
+    required TGetMfaStatusBody input,
+  }) async {
+    return await request<TGetMfaStatusBody, TGetMfaStatusResponse>(
+        "/public/v1/query/get_mfa_status",
+        input,
+        (json) => TGetMfaStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetMfaStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetMfaStatus`.
+
+  Future<TSignedRequest> stampGetMfaStatus({
+    required TGetMfaStatusBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_mfa_status';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -772,6 +1145,72 @@ class TurnkeyClient {
     );
   }
 
+  /// Get a single session profile for an organization.
+  ///
+  /// Sign the provided `TGetSessionProfileBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_session_profile).
+  ///
+  /// See also: `stampGetSessionProfile`.
+
+  Future<TGetSessionProfileResponse> getSessionProfile({
+    required TGetSessionProfileBody input,
+  }) async {
+    return await request<TGetSessionProfileBody, TGetSessionProfileResponse>(
+        "/public/v1/query/get_session_profile",
+        input,
+        (json) => TGetSessionProfileResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetSessionProfileBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetSessionProfile`.
+
+  Future<TSignedRequest> stampGetSessionProfile({
+    required TGetSessionProfileBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_session_profile';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get all session profiles for an organization.
+  ///
+  /// Sign the provided `TGetSessionProfilesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_session_profiles).
+  ///
+  /// See also: `stampGetSessionProfiles`.
+
+  Future<TGetSessionProfilesResponse> getSessionProfiles({
+    required TGetSessionProfilesBody input,
+  }) async {
+    return await request<TGetSessionProfilesBody, TGetSessionProfilesResponse>(
+        "/public/v1/query/get_session_profiles",
+        input,
+        (json) => TGetSessionProfilesResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetSessionProfilesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetSessionProfiles`.
+
+  Future<TSignedRequest> stampGetSessionProfiles({
+    required TGetSessionProfilesBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_session_profiles';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Get details about a smart contract interface.
   ///
   /// Sign the provided `TGetSmartContractInterfaceBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_smart_contract_interface).
@@ -797,6 +1236,279 @@ class TurnkeyClient {
   }) async {
     final fullUrl =
         '${config.baseUrl}/public/v1/query/get_smart_contract_interface';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Read each swap sponsorship feature's spending window and settled spending in the current rolling window. Parents see aggregate spending; children see their own spending. Pending swaps are not reserved.
+  ///
+  /// Sign the provided `TGetSwapSponsorshipUsageBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_swap_sponsorship_usage).
+  ///
+  /// See also: `stampGetSwapSponsorshipUsage`.
+
+  Future<TGetSwapSponsorshipUsageResponse> getSwapSponsorshipUsage({
+    required TGetSwapSponsorshipUsageBody input,
+  }) async {
+    return await request<TGetSwapSponsorshipUsageBody,
+            TGetSwapSponsorshipUsageResponse>(
+        "/public/v1/query/get_swap_sponsorship_usage",
+        input,
+        (json) => TGetSwapSponsorshipUsageResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetSwapSponsorshipUsageBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetSwapSponsorshipUsage`.
+
+  Future<TSignedRequest> stampGetSwapSponsorshipUsage({
+    required TGetSwapSponsorshipUsageBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_swap_sponsorship_usage';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Poll the status of a swap by its swap_request_id. Covers same-chain and cross-chain swaps.
+  ///
+  /// Sign the provided `TGetSwapStatusBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_swap_status).
+  ///
+  /// See also: `stampGetSwapStatus`.
+
+  Future<TGetSwapStatusResponse> getSwapStatus({
+    required TGetSwapStatusBody input,
+  }) async {
+    return await request<TGetSwapStatusBody, TGetSwapStatusResponse>(
+        "/public/v1/query/get_swap_status",
+        input,
+        (json) => TGetSwapStatusResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetSwapStatusBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetSwapStatus`.
+
+  Future<TSignedRequest> stampGetSwapStatus({
+    required TGetSwapStatusBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_swap_status';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get details about a single TVC app.
+  ///
+  /// Sign the provided `TGetTvcAppBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_app).
+  ///
+  /// See also: `stampGetTvcApp`.
+
+  Future<TGetTvcAppResponse> getTvcApp({
+    required TGetTvcAppBody input,
+  }) async {
+    return await request<TGetTvcAppBody, TGetTvcAppResponse>(
+        "/public/v1/query/get_tvc_app",
+        input,
+        (json) => TGetTvcAppResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcAppBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcApp`.
+
+  Future<TSignedRequest> stampGetTvcApp({
+    required TGetTvcAppBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_tvc_app';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get details about a single TVC deployment.
+  ///
+  /// Sign the provided `TGetTvcDeploymentBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_deployment).
+  ///
+  /// See also: `stampGetTvcDeployment`.
+
+  Future<TGetTvcDeploymentResponse> getTvcDeployment({
+    required TGetTvcDeploymentBody input,
+  }) async {
+    return await request<TGetTvcDeploymentBody, TGetTvcDeploymentResponse>(
+        "/public/v1/query/get_tvc_deployment",
+        input,
+        (json) => TGetTvcDeploymentResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcDeploymentBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcDeployment`.
+
+  Future<TSignedRequest> stampGetTvcDeployment({
+    required TGetTvcDeploymentBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_tvc_deployment';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get a bounded window of application logs from a debug-mode TVC deployment. Returned lines are collected from every running replica and sorted by platform timestamp.
+  ///
+  /// Sign the provided `TGetTvcDeploymentDebugLogsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_deployment_debug_logs).
+  ///
+  /// See also: `stampGetTvcDeploymentDebugLogs`.
+
+  Future<TGetTvcDeploymentDebugLogsResponse> getTvcDeploymentDebugLogs({
+    required TGetTvcDeploymentDebugLogsBody input,
+  }) async {
+    return await request<TGetTvcDeploymentDebugLogsBody,
+            TGetTvcDeploymentDebugLogsResponse>(
+        "/public/v1/query/get_tvc_deployment_debug_logs",
+        input,
+        (json) => TGetTvcDeploymentDebugLogsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcDeploymentDebugLogsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcDeploymentDebugLogs`.
+
+  Future<TSignedRequest> stampGetTvcDeploymentDebugLogs({
+    required TGetTvcDeploymentDebugLogsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_tvc_deployment_debug_logs';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get the attestation document and manifest envelope of the provisioning enclave for a TVC deployment.
+  ///
+  /// Sign the provided `TGetTvcDeploymentProvisioningDetailsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_deployment_provisioning_details).
+  ///
+  /// See also: `stampGetTvcDeploymentProvisioningDetails`.
+
+  Future<TGetTvcDeploymentProvisioningDetailsResponse>
+      getTvcDeploymentProvisioningDetails({
+    required TGetTvcDeploymentProvisioningDetailsBody input,
+  }) async {
+    return await request<TGetTvcDeploymentProvisioningDetailsBody,
+            TGetTvcDeploymentProvisioningDetailsResponse>(
+        "/public/v1/query/get_tvc_deployment_provisioning_details",
+        input,
+        (json) => TGetTvcDeploymentProvisioningDetailsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcDeploymentProvisioningDetailsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcDeploymentProvisioningDetails`.
+
+  Future<TSignedRequest> stampGetTvcDeploymentProvisioningDetails({
+    required TGetTvcDeploymentProvisioningDetailsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_tvc_deployment_provisioning_details';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get default values for creating a QOS manifest. Relevant for client manifest generation.
+  ///
+  /// Sign the provided `TGetTvcManifestGenerationInfoBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_manifest_generation_info).
+  ///
+  /// See also: `stampGetTvcManifestGenerationInfo`.
+
+  Future<TGetTvcManifestGenerationInfoResponse> getTvcManifestGenerationInfo({
+    required TGetTvcManifestGenerationInfoBody input,
+  }) async {
+    return await request<TGetTvcManifestGenerationInfoBody,
+            TGetTvcManifestGenerationInfoResponse>(
+        "/public/v1/query/get_tvc_manifest_generation_info",
+        input,
+        (json) => TGetTvcManifestGenerationInfoResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcManifestGenerationInfoBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcManifestGenerationInfo`.
+
+  Future<TSignedRequest> stampGetTvcManifestGenerationInfo({
+    required TGetTvcManifestGenerationInfoBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_tvc_manifest_generation_info';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List QOS versions supported for new TVC deployments and the latest recommended QOS version.
+  ///
+  /// Sign the provided `TGetTvcQosVersionsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_tvc_qos_versions).
+  ///
+  /// See also: `stampGetTvcQosVersions`.
+
+  Future<TGetTvcQosVersionsResponse> getTvcQosVersions({
+    required TGetTvcQosVersionsBody input,
+  }) async {
+    return await request<TGetTvcQosVersionsBody, TGetTvcQosVersionsResponse>(
+        "/public/v1/query/get_tvc_qos_versions",
+        input,
+        (json) => TGetTvcQosVersionsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcQosVersionsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcQosVersions`.
+
+  Future<TSignedRequest> stampGetTvcQosVersions({
+    required TGetTvcQosVersionsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/get_tvc_qos_versions';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -906,7 +1618,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Get balances of supported assets for an address on the specified network. Only non-zero balances are returned. This feature is in beta - please contact support for access.
+  /// Get balances of supported assets for an address on the specified network. Only non-zero balances are returned.
   ///
   /// Sign the provided `TGetWalletAddressBalancesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_wallet_address_balances).
   ///
@@ -931,6 +1643,41 @@ class TurnkeyClient {
   }) async {
     final fullUrl =
         '${config.baseUrl}/public/v1/query/get_wallet_address_balances';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get wallet authenticators for a user.
+  ///
+  /// Sign the provided `TGetWalletAuthenticatorsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/get_wallet_authenticators).
+  ///
+  /// See also: `stampGetWalletAuthenticators`.
+
+  Future<TGetWalletAuthenticatorsResponse> getWalletAuthenticators({
+    required TGetWalletAuthenticatorsBody input,
+  }) async {
+    return await request<TGetWalletAuthenticatorsBody,
+            TGetWalletAuthenticatorsResponse>(
+        "/public/v1/query/get_wallet_authenticators",
+        input,
+        (json) => TGetWalletAuthenticatorsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetWalletAuthenticatorsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetWalletAuthenticators`.
+
+  Future<TSignedRequest> stampGetWalletAuthenticators({
+    required TGetWalletAuthenticatorsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/get_wallet_authenticators';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -1007,6 +1754,243 @@ class TurnkeyClient {
     );
   }
 
+  /// Get the organization's deployed wrappers with on-chain total deposited and live APY. The management view, distinct from per-wallet positions.
+  ///
+  /// Sign the provided `TListEarnEnabledVaultsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_earn_enabled_vaults).
+  ///
+  /// See also: `stampListEarnEnabledVaults`.
+
+  Future<TListEarnEnabledVaultsResponse> listEarnEnabledVaults({
+    required TListEarnEnabledVaultsBody input,
+  }) async {
+    return await request<TListEarnEnabledVaultsBody,
+            TListEarnEnabledVaultsResponse>(
+        "/public/v1/query/list_earn_enabled_vaults",
+        input,
+        (json) => TListEarnEnabledVaultsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEarnEnabledVaultsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEarnEnabledVaults`.
+
+  Future<TSignedRequest> stampListEarnEnabledVaults({
+    required TListEarnEnabledVaultsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_earn_enabled_vaults';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get the active Earn positions for a specific wallet, including current value, cost basis, yield, and projected fees.
+  ///
+  /// Sign the provided `TListEarnPositionsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_earn_positions).
+  ///
+  /// See also: `stampListEarnPositions`.
+
+  Future<TListEarnPositionsResponse> listEarnPositions({
+    required TListEarnPositionsBody input,
+  }) async {
+    return await request<TListEarnPositionsBody, TListEarnPositionsResponse>(
+        "/public/v1/query/list_earn_positions",
+        input,
+        (json) => TListEarnPositionsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEarnPositionsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEarnPositions`.
+
+  Future<TSignedRequest> stampListEarnPositions({
+    required TListEarnPositionsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_earn_positions';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List the protocol rewards (e.g. MORPHO and third-party campaign tokens, distributed off-chain via Merkl) attributed to a wallet: claimable, lifetime claimed, and pending amounts per reward token.
+  ///
+  /// Sign the provided `TListEarnRewardsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_earn_rewards).
+  ///
+  /// See also: `stampListEarnRewards`.
+
+  Future<TListEarnRewardsResponse> listEarnRewards({
+    required TListEarnRewardsBody input,
+  }) async {
+    return await request<TListEarnRewardsBody, TListEarnRewardsResponse>(
+        "/public/v1/query/list_earn_rewards",
+        input,
+        (json) => TListEarnRewardsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEarnRewardsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEarnRewards`.
+
+  Future<TSignedRequest> stampListEarnRewards({
+    required TListEarnRewardsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_earn_rewards';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get the catalog of all wrappable yield vaults across supported chains, enriched with live TVL and APY. Annotates which vaults the organization has already enabled.
+  ///
+  /// Sign the provided `TListEarnVaultsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_earn_vaults).
+  ///
+  /// See also: `stampListEarnVaults`.
+
+  Future<TListEarnVaultsResponse> listEarnVaults({
+    required TListEarnVaultsBody input,
+  }) async {
+    return await request<TListEarnVaultsBody, TListEarnVaultsResponse>(
+        "/public/v1/query/list_earn_vaults",
+        input,
+        (json) => TListEarnVaultsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEarnVaultsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEarnVaults`.
+
+  Future<TSignedRequest> stampListEarnVaults({
+    required TListEarnVaultsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_earn_vaults';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List email events for the organization.
+  ///
+  /// Sign the provided `TListEmailEventsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_email_events).
+  ///
+  /// See also: `stampListEmailEvents`.
+
+  Future<TListEmailEventsResponse> listEmailEvents({
+    required TListEmailEventsBody input,
+  }) async {
+    return await request<TListEmailEventsBody, TListEmailEventsResponse>(
+        "/public/v1/query/list_email_events",
+        input,
+        (json) => TListEmailEventsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEmailEventsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEmailEvents`.
+
+  Future<TSignedRequest> stampListEmailEvents({
+    required TListEmailEventsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_email_events';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List Ethereum transaction history for a wallet address on the specified network.
+  ///
+  /// Sign the provided `TListEthTransactionHistoryBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_eth_transaction_history).
+  ///
+  /// See also: `stampListEthTransactionHistory`.
+
+  Future<TListEthTransactionHistoryResponse> listEthTransactionHistory({
+    required TListEthTransactionHistoryBody input,
+  }) async {
+    return await request<TListEthTransactionHistoryBody,
+            TListEthTransactionHistoryResponse>(
+        "/public/v1/query/list_eth_transaction_history",
+        input,
+        (json) => TListEthTransactionHistoryResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListEthTransactionHistoryBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListEthTransactionHistory`.
+
+  Future<TSignedRequest> stampListEthTransactionHistory({
+    required TListEthTransactionHistoryBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_eth_transaction_history';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Quote enabled fiat off-ramp providers for a sell. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+  ///
+  /// Sign the provided `TGetFiatOffRampQuotesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_fiat_off_ramp_quotes).
+  ///
+  /// See also: `stampGetFiatOffRampQuotes`.
+
+  Future<TGetFiatOffRampQuotesResponse> getFiatOffRampQuotes({
+    required TGetFiatOffRampQuotesBody input,
+  }) async {
+    return await request<TGetFiatOffRampQuotesBody,
+            TGetFiatOffRampQuotesResponse>(
+        "/public/v1/query/list_fiat_off_ramp_quotes",
+        input,
+        (json) => TGetFiatOffRampQuotesResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetFiatOffRampQuotesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetFiatOffRampQuotes`.
+
+  Future<TSignedRequest> stampGetFiatOffRampQuotes({
+    required TGetFiatOffRampQuotesBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_fiat_off_ramp_quotes';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// List all fiat on ramp provider credentials within an organization.
   ///
   /// Sign the provided `TListFiatOnRampCredentialsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_fiat_on_ramp_credentials).
@@ -1032,6 +2016,74 @@ class TurnkeyClient {
   }) async {
     final fullUrl =
         '${config.baseUrl}/public/v1/query/list_fiat_on_ramp_credentials';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Quote enabled fiat on-ramp providers for a buy. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+  ///
+  /// Sign the provided `TGetFiatOnRampQuotesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_fiat_on_ramp_quotes).
+  ///
+  /// See also: `stampGetFiatOnRampQuotes`.
+
+  Future<TGetFiatOnRampQuotesResponse> getFiatOnRampQuotes({
+    required TGetFiatOnRampQuotesBody input,
+  }) async {
+    return await request<TGetFiatOnRampQuotesBody,
+            TGetFiatOnRampQuotesResponse>(
+        "/public/v1/query/list_fiat_on_ramp_quotes",
+        input,
+        (json) => TGetFiatOnRampQuotesResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetFiatOnRampQuotesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetFiatOnRampQuotes`.
+
+  Future<TSignedRequest> stampGetFiatOnRampQuotes({
+    required TGetFiatOnRampQuotesBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_fiat_on_ramp_quotes';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List IP allowlist policies. An omitted type returns both.
+  ///
+  /// Sign the provided `TListIpAllowlistsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_ip_allowlists).
+  ///
+  /// See also: `stampListIpAllowlists`.
+
+  Future<TListIpAllowlistsResponse> listIpAllowlists({
+    required TListIpAllowlistsBody input,
+  }) async {
+    return await request<TListIpAllowlistsBody, TListIpAllowlistsResponse>(
+        "/public/v1/query/list_ip_allowlists",
+        input,
+        (json) => TListIpAllowlistsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListIpAllowlistsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListIpAllowlists`.
+
+  Future<TSignedRequest> stampListIpAllowlists({
+    required TListIpAllowlistsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_ip_allowlists';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -1175,6 +2227,39 @@ class TurnkeyClient {
     );
   }
 
+  /// List secret metadata for an organization. The returned metadata, including static properties, is for display only. For efficiency, the enclave does not authenticate it in this view, so do not use it for security-sensitive decisions.
+  ///
+  /// Sign the provided `TListSecretsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_secrets).
+  ///
+  /// See also: `stampListSecrets`.
+
+  Future<TListSecretsResponse> listSecrets({
+    required TListSecretsBody input,
+  }) async {
+    return await request<TListSecretsBody, TListSecretsResponse>(
+        "/public/v1/query/list_secrets",
+        input,
+        (json) => TListSecretsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListSecretsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListSecrets`.
+
+  Future<TSignedRequest> stampListSecrets({
+    required TListSecretsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_secrets';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// List all smart contract interfaces within an organization.
   ///
   /// Sign the provided `TGetSmartContractInterfacesBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_smart_contract_interfaces).
@@ -1210,7 +2295,42 @@ class TurnkeyClient {
     );
   }
 
-  /// Get all suborg IDs associated given a parent org ID and an optional filter.
+  /// List Solana transaction history for a wallet address on the specified network.
+  ///
+  /// Sign the provided `TListSolTransactionHistoryBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_sol_transaction_history).
+  ///
+  /// See also: `stampListSolTransactionHistory`.
+
+  Future<TListSolTransactionHistoryResponse> listSolTransactionHistory({
+    required TListSolTransactionHistoryBody input,
+  }) async {
+    return await request<TListSolTransactionHistoryBody,
+            TListSolTransactionHistoryResponse>(
+        "/public/v1/query/list_sol_transaction_history",
+        input,
+        (json) => TListSolTransactionHistoryResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TListSolTransactionHistoryBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ListSolTransactionHistory`.
+
+  Future<TSignedRequest> stampListSolTransactionHistory({
+    required TListSolTransactionHistoryBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_sol_transaction_history';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get all suborg IDs (verified and unverified) associated with a given parent organization ID and an optional filter.
   ///
   /// Sign the provided `TGetSubOrgIdsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_suborgs).
   ///
@@ -1243,7 +2363,7 @@ class TurnkeyClient {
     );
   }
 
-  /// List supported assets for the specified network. This feature is in beta - please contact support for access.
+  /// List supported assets for the specified network.
   ///
   /// Sign the provided `TListSupportedAssetsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_supported_assets).
   ///
@@ -1267,6 +2387,140 @@ class TurnkeyClient {
     required TListSupportedAssetsBody input,
   }) async {
     final fullUrl = '${config.baseUrl}/public/v1/query/list_supported_assets';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List all deployments for a given TVC app.
+  ///
+  /// Sign the provided `TGetTvcAppDeploymentsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_tvc_app_deployments).
+  ///
+  /// See also: `stampGetTvcAppDeployments`.
+
+  Future<TGetTvcAppDeploymentsResponse> getTvcAppDeployments({
+    required TGetTvcAppDeploymentsBody input,
+  }) async {
+    return await request<TGetTvcAppDeploymentsBody,
+            TGetTvcAppDeploymentsResponse>(
+        "/public/v1/query/list_tvc_app_deployments",
+        input,
+        (json) => TGetTvcAppDeploymentsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcAppDeploymentsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcAppDeployments`.
+
+  Future<TSignedRequest> stampGetTvcAppDeployments({
+    required TGetTvcAppDeploymentsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/query/list_tvc_app_deployments';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List all TVC apps within an organization.
+  ///
+  /// Sign the provided `TGetTvcAppsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_tvc_apps).
+  ///
+  /// See also: `stampGetTvcApps`.
+
+  Future<TGetTvcAppsResponse> getTvcApps({
+    required TGetTvcAppsBody input,
+  }) async {
+    return await request<TGetTvcAppsBody, TGetTvcAppsResponse>(
+        "/public/v1/query/list_tvc_apps",
+        input,
+        (json) => TGetTvcAppsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcAppsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcApps`.
+
+  Future<TSignedRequest> stampGetTvcApps({
+    required TGetTvcAppsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_tvc_apps';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List all TVC operators within an organization, newest first.
+  ///
+  /// Sign the provided `TGetTvcOperatorsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_tvc_operators).
+  ///
+  /// See also: `stampGetTvcOperators`.
+
+  Future<TGetTvcOperatorsResponse> getTvcOperators({
+    required TGetTvcOperatorsBody input,
+  }) async {
+    return await request<TGetTvcOperatorsBody, TGetTvcOperatorsResponse>(
+        "/public/v1/query/list_tvc_operators",
+        input,
+        (json) => TGetTvcOperatorsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcOperatorsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcOperators`.
+
+  Future<TSignedRequest> stampGetTvcOperators({
+    required TGetTvcOperatorsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_tvc_operators';
+    final body = jsonEncode(input);
+    final stamp = await stamper.stamp(body);
+
+    return TSignedRequest(
+      body: body,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// List all hosted TVC Quorum Keys within an organization, newest first.
+  ///
+  /// Sign the provided `TGetTvcQuorumKeysBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_tvc_quorum_keys).
+  ///
+  /// See also: `stampGetTvcQuorumKeys`.
+
+  Future<TGetTvcQuorumKeysResponse> getTvcQuorumKeys({
+    required TGetTvcQuorumKeysBody input,
+  }) async {
+    return await request<TGetTvcQuorumKeysBody, TGetTvcQuorumKeysResponse>(
+        "/public/v1/query/list_tvc_quorum_keys",
+        input,
+        (json) => TGetTvcQuorumKeysResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `TGetTvcQuorumKeysBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetTvcQuorumKeys`.
+
+  Future<TSignedRequest> stampGetTvcQuorumKeys({
+    required TGetTvcQuorumKeysBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/list_tvc_quorum_keys';
     final body = jsonEncode(input);
     final stamp = await stamper.stamp(body);
 
@@ -1343,7 +2597,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Get all email or phone verified suborg IDs associated given a parent org ID.
+  /// Get all verified suborg IDs associated with a given parent organization ID and an optional filter.
   ///
   /// Sign the provided `TGetVerifiedSubOrgIdsBody` with the client's `stamp` function and submit the request (POST /public/v1/query/list_verified_suborgs).
   ///
@@ -1477,7 +2731,57 @@ class TurnkeyClient {
     );
   }
 
-  /// Get basic information about your current API or WebAuthN user and their organization. Affords sub-organization look ups via parent organization for WebAuthN or API key users.
+  /// Validate a container image URL and pull secret for TVC deployment.
+  ///
+  /// Sign the provided `TValidateTvcImageBody` with the client's `stamp` function and submit the request (POST /public/v1/query/validate_tvc_image).
+  ///
+  /// See also: `stampValidateTvcImage`.
+
+  Future<TValidateTvcImageResponse> validateTvcImage({
+    required TValidateTvcImageBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_VALIDATE_TVC_IMAGE',
+    );
+    return await request<Map<String, dynamic>, TValidateTvcImageResponse>(
+        "/public/v1/query/validate_tvc_image",
+        body,
+        (json) => TValidateTvcImageResponse.fromJson(
+            transformActivityResponse(json, 'ValidateTvcImage')));
+  }
+
+  /// Produce a `SignedRequest` from `TValidateTvcImageBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ValidateTvcImage`.
+
+  Future<TSignedRequest> stampValidateTvcImage({
+    required TValidateTvcImageBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/query/validate_tvc_image';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_VALIDATE_TVC_IMAGE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Get basic information about your current API or WebAuthn user and their organization. Affords sub-organization lookups via parent organization for WebAuthn or API key users.
   ///
   /// Sign the provided `TGetWhoamiBody` with the client's `stamp` function and submit the request (POST /public/v1/query/whoami).
   ///
@@ -1549,6 +2853,106 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_APPROVE_ACTIVITY',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Claim earn fees through the activity pipeline.
+  ///
+  /// Sign the provided `TClaimEarnFeesBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/claim_earn_fees).
+  ///
+  /// See also: `stampClaimEarnFees`.
+
+  Future<TClaimEarnFeesResponse> claimEarnFees({
+    required TClaimEarnFeesBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CLAIM_EARN_FEES',
+    );
+    return await request<Map<String, dynamic>, TClaimEarnFeesResponse>(
+        "/public/v1/submit/claim_earn_fees",
+        body,
+        (json) => TClaimEarnFeesResponse.fromJson(
+            transformActivityResponse(json, 'ClaimEarnFees')));
+  }
+
+  /// Produce a `SignedRequest` from `TClaimEarnFeesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ClaimEarnFees`.
+
+  Future<TSignedRequest> stampClaimEarnFees({
+    required TClaimEarnFeesBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/claim_earn_fees';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CLAIM_EARN_FEES',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Claim swap fees through the activity pipeline.
+  ///
+  /// Sign the provided `TClaimSwapFeesBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/claim_swap_fees).
+  ///
+  /// See also: `stampClaimSwapFees`.
+
+  Future<TClaimSwapFeesResponse> claimSwapFees({
+    required TClaimSwapFeesBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CLAIM_SWAP_FEES',
+    );
+    return await request<Map<String, dynamic>, TClaimSwapFeesResponse>(
+        "/public/v1/submit/claim_swap_fees",
+        body,
+        (json) => TClaimSwapFeesResponse.fromJson(
+            transformActivityResponse(json, 'ClaimSwapFees')));
+  }
+
+  /// Produce a `SignedRequest` from `TClaimSwapFeesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ClaimSwapFees`.
+
+  Future<TSignedRequest> stampClaimSwapFees({
+    required TClaimSwapFeesBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/claim_swap_fees';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CLAIM_SWAP_FEES',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -1660,11 +3064,115 @@ class TurnkeyClient {
     );
   }
 
-  /// Create a fiat on ramp provider credential
+  /// Register an external signer with the organization.
+  ///
+  /// Sign the provided `TCreateExternalSignerBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_external_signer).
+  ///
+  /// See also: `stampCreateExternalSigner`.
+
+  Future<TCreateExternalSignerResponse> createExternalSigner({
+    required TCreateExternalSignerBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1',
+    );
+    return await request<Map<String, dynamic>, TCreateExternalSignerResponse>(
+        "/public/v1/submit/create_external_signer",
+        body,
+        (json) => TCreateExternalSignerResponse.fromJson(
+            transformActivityResponse(json, 'CreateExternalSigner')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateExternalSignerBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateExternalSigner`.
+
+  Future<TSignedRequest> stampCreateExternalSigner({
+    required TCreateExternalSignerBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_external_signer';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Open a fiat off-ramp session for a saved quote.
+  ///
+  /// Sign the provided `TCreateFiatOffRampSessionBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_fiat_off_ramp_session).
+  ///
+  /// See also: `stampCreateFiatOffRampSession`.
+
+  Future<TCreateFiatOffRampSessionResponse> createFiatOffRampSession({
+    required TCreateFiatOffRampSessionBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION',
+    );
+    return await request<Map<String, dynamic>,
+            TCreateFiatOffRampSessionResponse>(
+        "/public/v1/submit/create_fiat_off_ramp_session",
+        body,
+        (json) => TCreateFiatOffRampSessionResponse.fromJson(
+            transformActivityResponse(json, 'CreateFiatOffRampSession')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateFiatOffRampSessionBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateFiatOffRampSession`.
+
+  Future<TSignedRequest> stampCreateFiatOffRampSession({
+    required TCreateFiatOffRampSessionBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/create_fiat_off_ramp_session';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Deprecated: use CreateFiatRampCredential.
   ///
   /// Sign the provided `TCreateFiatOnRampCredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_fiat_on_ramp_credential).
   ///
   /// See also: `stampCreateFiatOnRampCredential`.
+  ///
+  /// @deprecated
 
   Future<TCreateFiatOnRampCredentialResponse> createFiatOnRampCredential({
     required TCreateFiatOnRampCredentialBody input,
@@ -1688,6 +3196,8 @@ class TurnkeyClient {
   /// Produce a `SignedRequest` from `TCreateFiatOnRampCredentialBody` by using the client's `stamp` function.
   ///
   /// See also: `CreateFiatOnRampCredential`.
+  ///
+  /// @deprecated
 
   Future<TSignedRequest> stampCreateFiatOnRampCredential({
     required TCreateFiatOnRampCredentialBody input,
@@ -1701,6 +3211,110 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_CREDENTIAL',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Open a fiat on-ramp session for a saved quote.
+  ///
+  /// Sign the provided `TCreateFiatOnRampSessionBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_fiat_on_ramp_session).
+  ///
+  /// See also: `stampCreateFiatOnRampSession`.
+
+  Future<TCreateFiatOnRampSessionResponse> createFiatOnRampSession({
+    required TCreateFiatOnRampSessionBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION',
+    );
+    return await request<Map<String, dynamic>,
+            TCreateFiatOnRampSessionResponse>(
+        "/public/v1/submit/create_fiat_on_ramp_session",
+        body,
+        (json) => TCreateFiatOnRampSessionResponse.fromJson(
+            transformActivityResponse(json, 'CreateFiatOnRampSession')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateFiatOnRampSessionBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateFiatOnRampSession`.
+
+  Future<TSignedRequest> stampCreateFiatOnRampSession({
+    required TCreateFiatOnRampSessionBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/create_fiat_on_ramp_session';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a fiat ramp provider credential.
+  ///
+  /// Sign the provided `TCreateFiatRampCredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_fiat_ramp_credential).
+  ///
+  /// See also: `stampCreateFiatRampCredential`.
+
+  Future<TCreateFiatRampCredentialResponse> createFiatRampCredential({
+    required TCreateFiatRampCredentialBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL',
+    );
+    return await request<Map<String, dynamic>,
+            TCreateFiatRampCredentialResponse>(
+        "/public/v1/submit/create_fiat_ramp_credential",
+        body,
+        (json) => TCreateFiatRampCredentialResponse.fromJson(
+            transformActivityResponse(json, 'CreateFiatRampCredential')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateFiatRampCredentialBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateFiatRampCredential`.
+
+  Future<TSignedRequest> stampCreateFiatRampCredential({
+    required TCreateFiatRampCredentialBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/create_fiat_ramp_credential';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -1762,7 +3376,107 @@ class TurnkeyClient {
     );
   }
 
-  /// Enable authentication for end users with an OAuth 2.0 provider
+  /// Create IP allowlist policies. An API key policy replaces the organization policy for that key.
+  ///
+  /// Sign the provided `TCreateIpAllowlistsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_ip_allowlists).
+  ///
+  /// See also: `stampCreateIpAllowlists`.
+
+  Future<TCreateIpAllowlistsResponse> createIpAllowlists({
+    required TCreateIpAllowlistsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS',
+    );
+    return await request<Map<String, dynamic>, TCreateIpAllowlistsResponse>(
+        "/public/v1/submit/create_ip_allowlists",
+        body,
+        (json) => TCreateIpAllowlistsResponse.fromJson(
+            transformActivityResponse(json, 'CreateIpAllowlists')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateIpAllowlistsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateIpAllowlists`.
+
+  Future<TSignedRequest> stampCreateIpAllowlists({
+    required TCreateIpAllowlistsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_ip_allowlists';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a new MFA policy for a user.
+  ///
+  /// Sign the provided `TCreateMfaPolicyBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_mfa_policy).
+  ///
+  /// See also: `stampCreateMfaPolicy`.
+
+  Future<TCreateMfaPolicyResponse> createMfaPolicy({
+    required TCreateMfaPolicyBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_MFA_POLICY',
+    );
+    return await request<Map<String, dynamic>, TCreateMfaPolicyResponse>(
+        "/public/v1/submit/create_mfa_policy",
+        body,
+        (json) => TCreateMfaPolicyResponse.fromJson(
+            transformActivityResponse(json, 'CreateMfaPolicy')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateMfaPolicyBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateMfaPolicy`.
+
+  Future<TSignedRequest> stampCreateMfaPolicy({
+    required TCreateMfaPolicyBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_mfa_policy';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_MFA_POLICY',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Enable authentication for end users with an OAuth 2.0 provider.
   ///
   /// Sign the provided `TCreateOauth2CredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_oauth2_credential).
   ///
@@ -2165,6 +3879,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Create a new session profile for an organization.
+  ///
+  /// Sign the provided `TCreateSessionProfileBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_session_profile).
+  ///
+  /// See also: `stampCreateSessionProfile`.
+
+  Future<TCreateSessionProfileResponse> createSessionProfile({
+    required TCreateSessionProfileBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_SESSION_PROFILE',
+    );
+    return await request<Map<String, dynamic>, TCreateSessionProfileResponse>(
+        "/public/v1/submit/create_session_profile",
+        body,
+        (json) => TCreateSessionProfileResponse.fromJson(
+            transformActivityResponse(json, 'CreateSessionProfile')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateSessionProfileBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateSessionProfile`.
+
+  Future<TSignedRequest> stampCreateSessionProfile({
+    required TCreateSessionProfileBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_session_profile';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_SESSION_PROFILE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Create an ABI/IDL in JSON.
   ///
   /// Sign the provided `TCreateSmartContractInterfaceBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_smart_contract_interface).
@@ -2217,7 +3981,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Create a new sub-organization.
+  /// Create a new sub-organization. Each root user must have at least one valid credential: an API key, an authenticator, an OAuth provider, a wallet authenticator, or an email or phone number with a login method enabled on the sub-organization (email, email OTP, or SMS).
   ///
   /// Sign the provided `TCreateSubOrganizationBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_sub_organization).
   ///
@@ -2257,6 +4021,308 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a swap quote. Asset chains are derived from CAIP-19 asset IDs; cross-chain quotes are supported. Requests must use ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3, which returns its quotes in createSwapQuoteResultV2.
+  ///
+  /// Sign the provided `TCreateSwapQuoteBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_swap_quote).
+  ///
+  /// See also: `stampCreateSwapQuote`.
+
+  Future<TCreateSwapQuoteResponse> createSwapQuote({
+    required TCreateSwapQuoteBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3',
+    );
+    return await request<Map<String, dynamic>, TCreateSwapQuoteResponse>(
+        "/public/v1/submit/create_swap_quote",
+        body,
+        (json) => TCreateSwapQuoteResponse.fromJson(
+            transformActivityResponse(json, 'CreateSwapQuote')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateSwapQuoteBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateSwapQuote`.
+
+  Future<TSignedRequest> stampCreateSwapQuote({
+    required TCreateSwapQuoteBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_swap_quote';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a new TVC application.
+  ///
+  /// Sign the provided `TCreateTvcAppBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_tvc_app).
+  ///
+  /// See also: `stampCreateTvcApp`.
+
+  Future<TCreateTvcAppResponse> createTvcApp({
+    required TCreateTvcAppBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_APP',
+    );
+    return await request<Map<String, dynamic>, TCreateTvcAppResponse>(
+        "/public/v1/submit/create_tvc_app",
+        body,
+        (json) => TCreateTvcAppResponse.fromJson(
+            transformActivityResponse(json, 'CreateTvcApp')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateTvcAppBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateTvcApp`.
+
+  Future<TSignedRequest> stampCreateTvcApp({
+    required TCreateTvcAppBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_tvc_app';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_APP',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a new TVC deployment.
+  ///
+  /// Sign the provided `TCreateTvcDeploymentBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_tvc_deployment).
+  ///
+  /// See also: `stampCreateTvcDeployment`.
+
+  Future<TCreateTvcDeploymentResponse> createTvcDeployment({
+    required TCreateTvcDeploymentBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_DEPLOYMENT',
+    );
+    return await request<Map<String, dynamic>, TCreateTvcDeploymentResponse>(
+        "/public/v1/submit/create_tvc_deployment",
+        body,
+        (json) => TCreateTvcDeploymentResponse.fromJson(
+            transformActivityResponse(json, 'CreateTvcDeployment')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateTvcDeploymentBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateTvcDeployment`.
+
+  Future<TSignedRequest> stampCreateTvcDeployment({
+    required TCreateTvcDeploymentBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_tvc_deployment';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_DEPLOYMENT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Post one or more manifest approvals for a TVC manifest.
+  ///
+  /// Sign the provided `TCreateTvcManifestApprovalsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_tvc_manifest_approvals).
+  ///
+  /// See also: `stampCreateTvcManifestApprovals`.
+
+  Future<TCreateTvcManifestApprovalsResponse> createTvcManifestApprovals({
+    required TCreateTvcManifestApprovalsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_MANIFEST_APPROVALS',
+    );
+    return await request<Map<String, dynamic>,
+            TCreateTvcManifestApprovalsResponse>(
+        "/public/v1/submit/create_tvc_manifest_approvals",
+        body,
+        (json) => TCreateTvcManifestApprovalsResponse.fromJson(
+            transformActivityResponse(json, 'CreateTvcManifestApprovals')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateTvcManifestApprovalsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateTvcManifestApprovals`.
+
+  Future<TSignedRequest> stampCreateTvcManifestApprovals({
+    required TCreateTvcManifestApprovalsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/create_tvc_manifest_approvals';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_MANIFEST_APPROVALS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a TVC operator backed by uncompressed P-256 Turnkey wallet accounts.
+  ///
+  /// Sign the provided `TCreateTvcOperatorBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_tvc_operator).
+  ///
+  /// See also: `stampCreateTvcOperator`.
+
+  Future<TCreateTvcOperatorResponse> createTvcOperator({
+    required TCreateTvcOperatorBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_OPERATOR',
+    );
+    return await request<Map<String, dynamic>, TCreateTvcOperatorResponse>(
+        "/public/v1/submit/create_tvc_operator",
+        body,
+        (json) => TCreateTvcOperatorResponse.fromJson(
+            transformActivityResponse(json, 'CreateTvcOperator')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateTvcOperatorBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateTvcOperator`.
+
+  Future<TSignedRequest> stampCreateTvcOperator({
+    required TCreateTvcOperatorBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_tvc_operator';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_OPERATOR',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create a hosted TVC Quorum Key and encrypted shares.
+  ///
+  /// Sign the provided `TCreateTvcQuorumKeyBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_tvc_quorum_key).
+  ///
+  /// See also: `stampCreateTvcQuorumKey`.
+
+  Future<TCreateTvcQuorumKeyResponse> createTvcQuorumKey({
+    required TCreateTvcQuorumKeyBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_QUORUM_KEY',
+    );
+    return await request<Map<String, dynamic>, TCreateTvcQuorumKeyResponse>(
+        "/public/v1/submit/create_tvc_quorum_key",
+        body,
+        (json) => TCreateTvcQuorumKeyResponse.fromJson(
+            transformActivityResponse(json, 'CreateTvcQuorumKey')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateTvcQuorumKeyBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateTvcQuorumKey`.
+
+  Future<TSignedRequest> stampCreateTvcQuorumKey({
+    required TCreateTvcQuorumKeyBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/create_tvc_quorum_key';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_TVC_QUORUM_KEY',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -2318,7 +4384,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Create users in an existing organization.
+  /// Create users in an existing organization. Each user must have at least one valid credential: an API key, an authenticator, an OAuth provider, or an email or phone number with a login method enabled on the organization (email, email OTP, or SMS).
   ///
   /// Sign the provided `TCreateUsersBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_users).
   ///
@@ -2468,6 +4534,58 @@ class TurnkeyClient {
     );
   }
 
+  /// Add wallet authenticators to an existing user. Omit verification_token to attach unverified.
+  ///
+  /// Sign the provided `TCreateWalletAuthenticatorsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_wallet_authenticators).
+  ///
+  /// See also: `stampCreateWalletAuthenticators`.
+
+  Future<TCreateWalletAuthenticatorsResponse> createWalletAuthenticators({
+    required TCreateWalletAuthenticatorsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS',
+    );
+    return await request<Map<String, dynamic>,
+            TCreateWalletAuthenticatorsResponse>(
+        "/public/v1/submit/create_wallet_authenticators",
+        body,
+        (json) => TCreateWalletAuthenticatorsResponse.fromJson(
+            transformActivityResponse(json, 'CreateWalletAuthenticators')));
+  }
+
+  /// Produce a `SignedRequest` from `TCreateWalletAuthenticatorsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `CreateWalletAuthenticators`.
+
+  Future<TSignedRequest> stampCreateWalletAuthenticators({
+    required TCreateWalletAuthenticatorsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/create_wallet_authenticators';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Create a webhook endpoint for an organization.
   ///
   /// Sign the provided `TCreateWebhookEndpointBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/create_webhook_endpoint).
@@ -2519,7 +4637,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Remove api keys from a user.
+  /// Remove API keys from a user.
   ///
   /// Sign the provided `TDeleteApiKeysBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_api_keys).
   ///
@@ -2619,7 +4737,57 @@ class TurnkeyClient {
     );
   }
 
-  /// Delete a fiat on ramp provider credential
+  /// Remove an external signer from the organization by its public key.
+  ///
+  /// Sign the provided `TDeleteExternalSignerBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_external_signer).
+  ///
+  /// See also: `stampDeleteExternalSigner`.
+
+  Future<TDeleteExternalSignerResponse> deleteExternalSigner({
+    required TDeleteExternalSignerBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1',
+    );
+    return await request<Map<String, dynamic>, TDeleteExternalSignerResponse>(
+        "/public/v1/submit/delete_external_signer",
+        body,
+        (json) => TDeleteExternalSignerResponse.fromJson(
+            transformActivityResponse(json, 'DeleteExternalSigner')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteExternalSignerBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteExternalSigner`.
+
+  Future<TSignedRequest> stampDeleteExternalSigner({
+    required TDeleteExternalSignerBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/delete_external_signer';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Delete a fiat on ramp provider credential.
   ///
   /// Sign the provided `TDeleteFiatOnRampCredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_fiat_on_ramp_credential).
   ///
@@ -2721,7 +4889,107 @@ class TurnkeyClient {
     );
   }
 
-  /// Disable authentication for end users with an OAuth 2.0 provider
+  /// Delete IP allowlist policies and their CIDRs.
+  ///
+  /// Sign the provided `TDeleteIpAllowlistsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_ip_allowlists).
+  ///
+  /// See also: `stampDeleteIpAllowlists`.
+
+  Future<TDeleteIpAllowlistsResponse> deleteIpAllowlists({
+    required TDeleteIpAllowlistsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS',
+    );
+    return await request<Map<String, dynamic>, TDeleteIpAllowlistsResponse>(
+        "/public/v1/submit/delete_ip_allowlists",
+        body,
+        (json) => TDeleteIpAllowlistsResponse.fromJson(
+            transformActivityResponse(json, 'DeleteIpAllowlists')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteIpAllowlistsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteIpAllowlists`.
+
+  Future<TSignedRequest> stampDeleteIpAllowlists({
+    required TDeleteIpAllowlistsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/delete_ip_allowlists';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Delete an MFA policy for a user.
+  ///
+  /// Sign the provided `TDeleteMfaPolicyBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_mfa_policy).
+  ///
+  /// See also: `stampDeleteMfaPolicy`.
+
+  Future<TDeleteMfaPolicyResponse> deleteMfaPolicy({
+    required TDeleteMfaPolicyBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_MFA_POLICY',
+    );
+    return await request<Map<String, dynamic>, TDeleteMfaPolicyResponse>(
+        "/public/v1/submit/delete_mfa_policy",
+        body,
+        (json) => TDeleteMfaPolicyResponse.fromJson(
+            transformActivityResponse(json, 'DeleteMfaPolicy')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteMfaPolicyBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteMfaPolicy`.
+
+  Future<TSignedRequest> stampDeleteMfaPolicy({
+    required TDeleteMfaPolicyBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/delete_mfa_policy';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_MFA_POLICY',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Disable authentication for end users with an OAuth 2.0 provider.
   ///
   /// Sign the provided `TDeleteOauth2CredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_oauth2_credential).
   ///
@@ -3023,6 +5291,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Delete secrets by their unique identifiers. All secrets must belong to the organization.
+  ///
+  /// Sign the provided `TDeleteSecretsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_secrets).
+  ///
+  /// See also: `stampDeleteSecrets`.
+
+  Future<TDeleteSecretsResponse> deleteSecrets({
+    required TDeleteSecretsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_SECRETS',
+    );
+    return await request<Map<String, dynamic>, TDeleteSecretsResponse>(
+        "/public/v1/submit/delete_secrets",
+        body,
+        (json) => TDeleteSecretsResponse.fromJson(
+            transformActivityResponse(json, 'DeleteSecrets')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteSecretsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteSecrets`.
+
+  Future<TSignedRequest> stampDeleteSecrets({
+    required TDeleteSecretsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/delete_secrets';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_SECRETS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Delete a smart contract interface.
   ///
   /// Sign the provided `TDeleteSmartContractInterfaceBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_smart_contract_interface).
@@ -3115,6 +5433,108 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_DELETE_SUB_ORGANIZATION',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Delete a TVC app and all of its deployments.
+  ///
+  /// Sign the provided `TDeleteTvcAppAndDeploymentsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_tvc_app_and_deployments).
+  ///
+  /// See also: `stampDeleteTvcAppAndDeployments`.
+
+  Future<TDeleteTvcAppAndDeploymentsResponse> deleteTvcAppAndDeployments({
+    required TDeleteTvcAppAndDeploymentsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_TVC_APP_AND_DEPLOYMENTS',
+    );
+    return await request<Map<String, dynamic>,
+            TDeleteTvcAppAndDeploymentsResponse>(
+        "/public/v1/submit/delete_tvc_app_and_deployments",
+        body,
+        (json) => TDeleteTvcAppAndDeploymentsResponse.fromJson(
+            transformActivityResponse(json, 'DeleteTvcAppAndDeployments')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteTvcAppAndDeploymentsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteTvcAppAndDeployments`.
+
+  Future<TSignedRequest> stampDeleteTvcAppAndDeployments({
+    required TDeleteTvcAppAndDeploymentsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/delete_tvc_app_and_deployments';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_TVC_APP_AND_DEPLOYMENTS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Delete a TVC deployment.
+  ///
+  /// Sign the provided `TDeleteTvcDeploymentBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_tvc_deployment).
+  ///
+  /// See also: `stampDeleteTvcDeployment`.
+
+  Future<TDeleteTvcDeploymentResponse> deleteTvcDeployment({
+    required TDeleteTvcDeploymentBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_TVC_DEPLOYMENT',
+    );
+    return await request<Map<String, dynamic>, TDeleteTvcDeploymentResponse>(
+        "/public/v1/submit/delete_tvc_deployment",
+        body,
+        (json) => TDeleteTvcDeploymentResponse.fromJson(
+            transformActivityResponse(json, 'DeleteTvcDeployment')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteTvcDeploymentBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteTvcDeployment`.
+
+  Future<TSignedRequest> stampDeleteTvcDeployment({
+    required TDeleteTvcDeploymentBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/delete_tvc_deployment';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_TVC_DEPLOYMENT',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -3276,6 +5696,58 @@ class TurnkeyClient {
     );
   }
 
+  /// Remove wallet authenticators from a user.
+  ///
+  /// Sign the provided `TDeleteWalletAuthenticatorsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_wallet_authenticators).
+  ///
+  /// See also: `stampDeleteWalletAuthenticators`.
+
+  Future<TDeleteWalletAuthenticatorsResponse> deleteWalletAuthenticators({
+    required TDeleteWalletAuthenticatorsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS',
+    );
+    return await request<Map<String, dynamic>,
+            TDeleteWalletAuthenticatorsResponse>(
+        "/public/v1/submit/delete_wallet_authenticators",
+        body,
+        (json) => TDeleteWalletAuthenticatorsResponse.fromJson(
+            transformActivityResponse(json, 'DeleteWalletAuthenticators')));
+  }
+
+  /// Produce a `SignedRequest` from `TDeleteWalletAuthenticatorsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `DeleteWalletAuthenticators`.
+
+  Future<TSignedRequest> stampDeleteWalletAuthenticators({
+    required TDeleteWalletAuthenticatorsBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/delete_wallet_authenticators';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Delete wallets for an organization.
   ///
   /// Sign the provided `TDeleteWalletsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/delete_wallets).
@@ -3366,6 +5838,256 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_DELETE_WEBHOOK_ENDPOINT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Claim the Merkl protocol rewards attributed to a wallet's Earn positions. The claim is signed by the wallet itself and every reward token is transferred to it; see ListEarnRewards for what is claimable.
+  ///
+  /// Sign the provided `TEarnClaimRewardsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/earn_claim_rewards).
+  ///
+  /// See also: `stampEarnClaimRewards`.
+
+  Future<TEarnClaimRewardsResponse> earnClaimRewards({
+    required TEarnClaimRewardsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_CLAIM_REWARDS',
+    );
+    return await request<Map<String, dynamic>, TEarnClaimRewardsResponse>(
+        "/public/v1/submit/earn_claim_rewards",
+        body,
+        (json) => TEarnClaimRewardsResponse.fromJson(
+            transformActivityResponse(json, 'EarnClaimRewards')));
+  }
+
+  /// Produce a `SignedRequest` from `TEarnClaimRewardsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `EarnClaimRewards`.
+
+  Future<TSignedRequest> stampEarnClaimRewards({
+    required TEarnClaimRewardsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/earn_claim_rewards';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_CLAIM_REWARDS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Enable a yield vault for an organization by deploying its fee wrapper. Must be called before any deposits into the vault.
+  ///
+  /// Sign the provided `TEarnDeployWrapperBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/earn_deploy_wrapper).
+  ///
+  /// See also: `stampEarnDeployWrapper`.
+
+  Future<TEarnDeployWrapperResponse> earnDeployWrapper({
+    required TEarnDeployWrapperBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_DEPLOY_WRAPPER',
+    );
+    return await request<Map<String, dynamic>, TEarnDeployWrapperResponse>(
+        "/public/v1/submit/earn_deploy_wrapper",
+        body,
+        (json) => TEarnDeployWrapperResponse.fromJson(
+            transformActivityResponse(json, 'EarnDeployWrapper')));
+  }
+
+  /// Produce a `SignedRequest` from `TEarnDeployWrapperBody` by using the client's `stamp` function.
+  ///
+  /// See also: `EarnDeployWrapper`.
+
+  Future<TSignedRequest> stampEarnDeployWrapper({
+    required TEarnDeployWrapperBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/earn_deploy_wrapper';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_DEPLOY_WRAPPER',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Deposit assets from a wallet into an enabled yield vault.
+  ///
+  /// Sign the provided `TEarnDepositBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/earn_deposit).
+  ///
+  /// See also: `stampEarnDeposit`.
+
+  Future<TEarnDepositResponse> earnDeposit({
+    required TEarnDepositBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_DEPOSIT',
+    );
+    return await request<Map<String, dynamic>, TEarnDepositResponse>(
+        "/public/v1/submit/earn_deposit",
+        body,
+        (json) => TEarnDepositResponse.fromJson(
+            transformActivityResponse(json, 'EarnDeposit')));
+  }
+
+  /// Produce a `SignedRequest` from `TEarnDepositBody` by using the client's `stamp` function.
+  ///
+  /// See also: `EarnDeposit`.
+
+  Future<TSignedRequest> stampEarnDeposit({
+    required TEarnDepositBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/earn_deposit';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_DEPOSIT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Enable or disable deposits to a deployed Earn wrapper. Withdrawals are always allowed.
+  ///
+  /// Sign the provided `TEarnSetWrapperStateBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/earn_set_wrapper_state).
+  ///
+  /// See also: `stampEarnSetWrapperState`.
+
+  Future<TEarnSetWrapperStateResponse> earnSetWrapperState({
+    required TEarnSetWrapperStateBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_SET_WRAPPER_STATE',
+    );
+    return await request<Map<String, dynamic>, TEarnSetWrapperStateResponse>(
+        "/public/v1/submit/earn_set_wrapper_state",
+        body,
+        (json) => TEarnSetWrapperStateResponse.fromJson(
+            transformActivityResponse(json, 'EarnSetWrapperState')));
+  }
+
+  /// Produce a `SignedRequest` from `TEarnSetWrapperStateBody` by using the client's `stamp` function.
+  ///
+  /// See also: `EarnSetWrapperState`.
+
+  Future<TSignedRequest> stampEarnSetWrapperState({
+    required TEarnSetWrapperStateBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/earn_set_wrapper_state';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_SET_WRAPPER_STATE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Withdraw assets or redeem shares from an enabled yield vault.
+  ///
+  /// Sign the provided `TEarnWithdrawBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/earn_withdraw).
+  ///
+  /// See also: `stampEarnWithdraw`.
+
+  Future<TEarnWithdrawResponse> earnWithdraw({
+    required TEarnWithdrawBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_WITHDRAW',
+    );
+    return await request<Map<String, dynamic>, TEarnWithdrawResponse>(
+        "/public/v1/submit/earn_withdraw",
+        body,
+        (json) => TEarnWithdrawResponse.fromJson(
+            transformActivityResponse(json, 'EarnWithdraw')));
+  }
+
+  /// Produce a `SignedRequest` from `TEarnWithdrawBody` by using the client's `stamp` function.
+  ///
+  /// See also: `EarnWithdraw`.
+
+  Future<TSignedRequest> stampEarnWithdraw({
+    required TEarnWithdrawBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/earn_withdraw';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EARN_WITHDRAW',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -3477,6 +6199,106 @@ class TurnkeyClient {
     );
   }
 
+  /// Submit an EIP-7702 undelegation transaction.
+  ///
+  /// Sign the provided `TEthUndelegate7702Body` with the client's `stamp` function and submit the request (POST /public/v1/submit/eth_undelegate_7702).
+  ///
+  /// See also: `stampEthUndelegate7702`.
+
+  Future<TEthUndelegate7702Response> ethUndelegate7702({
+    required TEthUndelegate7702Body input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_ETH_UNDELEGATE7702',
+    );
+    return await request<Map<String, dynamic>, TEthUndelegate7702Response>(
+        "/public/v1/submit/eth_undelegate_7702",
+        body,
+        (json) => TEthUndelegate7702Response.fromJson(
+            transformActivityResponse(json, 'EthUndelegate7702')));
+  }
+
+  /// Produce a `SignedRequest` from `TEthUndelegate7702Body` by using the client's `stamp` function.
+  ///
+  /// See also: `EthUndelegate7702`.
+
+  Future<TSignedRequest> stampEthUndelegate7702({
+    required TEthUndelegate7702Body input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/eth_undelegate_7702';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_ETH_UNDELEGATE7702',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Execute a swap through the activity pipeline and Turnkey broadcasting. With bound_quote, execution is bound to the quote create_swap_quote returned. With market, the swap executes at the provider's price when the activity is approved, within slippage_bps and min_output_amount; use get_indicative_swap_quote to preview that price. Requests must use ACTIVITY_TYPE_EXECUTE_SWAP_V4.
+  ///
+  /// Sign the provided `TExecuteSwapBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/execute_swap).
+  ///
+  /// See also: `stampExecuteSwap`.
+
+  Future<TExecuteSwapResponse> executeSwap({
+    required TExecuteSwapBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EXECUTE_SWAP_V4',
+    );
+    return await request<Map<String, dynamic>, TExecuteSwapResponse>(
+        "/public/v1/submit/execute_swap",
+        body,
+        (json) => TExecuteSwapResponse.fromJson(
+            transformActivityResponse(json, 'ExecuteSwap')));
+  }
+
+  /// Produce a `SignedRequest` from `TExecuteSwapBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ExecuteSwap`.
+
+  Future<TSignedRequest> stampExecuteSwap({
+    required TExecuteSwapBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/execute_swap';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EXECUTE_SWAP_V4',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Export a private key.
   ///
   /// Sign the provided `TExportPrivateKeyBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/export_private_key).
@@ -3516,6 +6338,56 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_EXPORT_PRIVATE_KEY',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Export secrets encrypted to client-provided target public keys.
+  ///
+  /// Sign the provided `TExportSecretsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/export_secrets).
+  ///
+  /// See also: `stampExportSecrets`.
+
+  Future<TExportSecretsResponse> exportSecrets({
+    required TExportSecretsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EXPORT_SECRETS',
+    );
+    return await request<Map<String, dynamic>, TExportSecretsResponse>(
+        "/public/v1/submit/export_secrets",
+        body,
+        (json) => TExportSecretsResponse.fromJson(
+            transformActivityResponse(json, 'ExportSecrets')));
+  }
+
+  /// Produce a `SignedRequest` from `TExportSecretsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ExportSecrets`.
+
+  Future<TSignedRequest> stampExportSecrets({
+    required TExportSecretsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/export_secrets';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_EXPORT_SECRETS',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -3677,6 +6549,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Import secrets encrypted to target keys returned from InitImportSecrets.
+  ///
+  /// Sign the provided `TImportSecretsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/import_secrets).
+  ///
+  /// See also: `stampImportSecrets`.
+
+  Future<TImportSecretsResponse> importSecrets({
+    required TImportSecretsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_IMPORT_SECRETS',
+    );
+    return await request<Map<String, dynamic>, TImportSecretsResponse>(
+        "/public/v1/submit/import_secrets",
+        body,
+        (json) => TImportSecretsResponse.fromJson(
+            transformActivityResponse(json, 'ImportSecrets')));
+  }
+
+  /// Produce a `SignedRequest` from `TImportSecretsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ImportSecrets`.
+
+  Future<TSignedRequest> stampImportSecrets({
+    required TImportSecretsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/import_secrets';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_IMPORT_SECRETS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Import a wallet.
   ///
   /// Sign the provided `TImportWalletBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/import_wallet).
@@ -3727,11 +6649,13 @@ class TurnkeyClient {
     );
   }
 
-  /// Initiate a fiat on ramp flow.
+  /// Deprecated: use CreateFiatOnRampSession with a quote from GetFiatOnRampQuotes.
   ///
   /// Sign the provided `TInitFiatOnRampBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/init_fiat_on_ramp).
   ///
   /// See also: `stampInitFiatOnRamp`.
+  ///
+  /// @deprecated
 
   Future<TInitFiatOnRampResponse> initFiatOnRamp({
     required TInitFiatOnRampBody input,
@@ -3754,6 +6678,8 @@ class TurnkeyClient {
   /// Produce a `SignedRequest` from `TInitFiatOnRampBody` by using the client's `stamp` function.
   ///
   /// See also: `InitFiatOnRamp`.
+  ///
+  /// @deprecated
 
   Future<TSignedRequest> stampInitFiatOnRamp({
     required TInitFiatOnRampBody input,
@@ -3828,6 +6754,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Initialize secret imports by generating Ingress Encryption Target Keys.
+  ///
+  /// Sign the provided `TInitImportSecretsBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/init_import_secrets).
+  ///
+  /// See also: `stampInitImportSecrets`.
+
+  Future<TInitImportSecretsResponse> initImportSecrets({
+    required TInitImportSecretsBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_INIT_IMPORT_SECRETS',
+    );
+    return await request<Map<String, dynamic>, TInitImportSecretsResponse>(
+        "/public/v1/submit/init_import_secrets",
+        body,
+        (json) => TInitImportSecretsResponse.fromJson(
+            transformActivityResponse(json, 'InitImportSecrets')));
+  }
+
+  /// Produce a `SignedRequest` from `TInitImportSecretsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `InitImportSecrets`.
+
+  Future<TSignedRequest> stampInitImportSecrets({
+    required TInitImportSecretsBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/init_import_secrets';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_INIT_IMPORT_SECRETS',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Initialize a new wallet import.
   ///
   /// Sign the provided `TInitImportWalletBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/init_import_wallet).
@@ -3867,6 +6843,57 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_INIT_IMPORT_WALLET',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create an encryption target for confidential OAuth 2.0 authentication inputs.
+  ///
+  /// Sign the provided `TInitOauth2AuthenticateBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/init_oauth2_authenticate).
+  ///
+  /// See also: `stampInitOauth2Authenticate`.
+
+  Future<TInitOauth2AuthenticateResponse> initOauth2Authenticate({
+    required TInitOauth2AuthenticateBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE',
+    );
+    return await request<Map<String, dynamic>, TInitOauth2AuthenticateResponse>(
+        "/public/v1/submit/init_oauth2_authenticate",
+        body,
+        (json) => TInitOauth2AuthenticateResponse.fromJson(
+            transformActivityResponse(json, 'InitOauth2Authenticate')));
+  }
+
+  /// Produce a `SignedRequest` from `TInitOauth2AuthenticateBody` by using the client's `stamp` function.
+  ///
+  /// See also: `InitOauth2Authenticate`.
+
+  Future<TSignedRequest> stampInitOauth2Authenticate({
+    required TInitOauth2AuthenticateBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/init_oauth2_authenticate';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -4029,6 +7056,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Mint a Turnkey-signed JWT with a given profile. JWT semantics switch on profile.
+  ///
+  /// Sign the provided `TMintJwtBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/mint_jwt).
+  ///
+  /// See also: `stampMintJwt`.
+
+  Future<TMintJwtResponse> mintJwt({
+    required TMintJwtBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_MINT_JWT',
+    );
+    return await request<Map<String, dynamic>, TMintJwtResponse>(
+        "/public/v1/submit/mint_jwt",
+        body,
+        (json) => TMintJwtResponse.fromJson(
+            transformActivityResponse(json, 'MintJwt')));
+  }
+
+  /// Produce a `SignedRequest` from `TMintJwtBody` by using the client's `stamp` function.
+  ///
+  /// See also: `MintJwt`.
+
+  Future<TSignedRequest> stampMintJwt({
+    required TMintJwtBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/mint_jwt';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_MINT_JWT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Authenticate a user with an OIDC token (Oauth).
   ///
   /// Sign the provided `TOauthBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/oauth).
@@ -4079,7 +7156,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities
+  /// Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities.
   ///
   /// Sign the provided `TOauth2AuthenticateBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/oauth2_authenticate).
   ///
@@ -4094,7 +7171,7 @@ class TurnkeyClient {
           config.organizationId ??
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
-      activityType: 'ACTIVITY_TYPE_OAUTH2_AUTHENTICATE',
+      activityType: 'ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2',
     );
     return await request<Map<String, dynamic>, TOauth2AuthenticateResponse>(
         "/public/v1/submit/oauth2_authenticate",
@@ -4117,7 +7194,7 @@ class TurnkeyClient {
           config.organizationId ??
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
-      activityType: 'ACTIVITY_TYPE_OAUTH2_AUTHENTICATE',
+      activityType: 'ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -4279,6 +7356,109 @@ class TurnkeyClient {
     );
   }
 
+  /// Post re-encrypted Quorum Key share for a TVC deployment.
+  ///
+  /// Sign the provided `TPostTvcQuorumKeyShareBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/post_tvc_quorum_key_share).
+  ///
+  /// See also: `stampPostTvcQuorumKeyShare`.
+
+  Future<TPostTvcQuorumKeyShareResponse> postTvcQuorumKeyShare({
+    required TPostTvcQuorumKeyShareBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_POST_TVC_QUORUM_KEY_SHARE',
+    );
+    return await request<Map<String, dynamic>, TPostTvcQuorumKeyShareResponse>(
+        "/public/v1/submit/post_tvc_quorum_key_share",
+        body,
+        (json) => TPostTvcQuorumKeyShareResponse.fromJson(
+            transformActivityResponse(json, 'PostTvcQuorumKeyShare')));
+  }
+
+  /// Produce a `SignedRequest` from `TPostTvcQuorumKeyShareBody` by using the client's `stamp` function.
+  ///
+  /// See also: `PostTvcQuorumKeyShare`.
+
+  Future<TSignedRequest> stampPostTvcQuorumKeyShare({
+    required TPostTvcQuorumKeyShareBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/post_tvc_quorum_key_share';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_POST_TVC_QUORUM_KEY_SHARE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Re-encrypt a hosted TVC Quorum Key share for a deployment.
+  ///
+  /// Sign the provided `TReEncryptTvcQuorumKeyShareBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/re_encrypt_tvc_quorum_key_share).
+  ///
+  /// See also: `stampReEncryptTvcQuorumKeyShare`.
+
+  Future<TReEncryptTvcQuorumKeyShareResponse> reEncryptTvcQuorumKeyShare({
+    required TReEncryptTvcQuorumKeyShareBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_RE_ENCRYPT_TVC_QUORUM_KEY_SHARE',
+    );
+    return await request<Map<String, dynamic>,
+            TReEncryptTvcQuorumKeyShareResponse>(
+        "/public/v1/submit/re_encrypt_tvc_quorum_key_share",
+        body,
+        (json) => TReEncryptTvcQuorumKeyShareResponse.fromJson(
+            transformActivityResponse(json, 'ReEncryptTvcQuorumKeyShare')));
+  }
+
+  /// Produce a `SignedRequest` from `TReEncryptTvcQuorumKeyShareBody` by using the client's `stamp` function.
+  ///
+  /// See also: `ReEncryptTvcQuorumKeyShare`.
+
+  Future<TSignedRequest> stampReEncryptTvcQuorumKeyShare({
+    required TReEncryptTvcQuorumKeyShareBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/re_encrypt_tvc_quorum_key_share';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_RE_ENCRYPT_TVC_QUORUM_KEY_SHARE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Complete the process of recovering a user by adding an authenticator.
   ///
   /// Sign the provided `TRecoverUserBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/recover_user).
@@ -4379,6 +7559,56 @@ class TurnkeyClient {
     );
   }
 
+  /// Delete IP allowlist and all associated rules for organization or API key. After removal, access will be determined by organization-level allowlist (for API keys) or allowed from all IPs (for organizations).
+  ///
+  /// Sign the provided `TRemoveIpAllowlistBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/remove_ip_allowlist).
+  ///
+  /// See also: `stampRemoveIpAllowlist`.
+
+  Future<TRemoveIpAllowlistResponse> removeIpAllowlist({
+    required TRemoveIpAllowlistBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_REMOVE_IP_ALLOWLIST',
+    );
+    return await request<Map<String, dynamic>, TRemoveIpAllowlistResponse>(
+        "/public/v1/submit/remove_ip_allowlist",
+        body,
+        (json) => TRemoveIpAllowlistResponse.fromJson(
+            transformActivityResponse(json, 'RemoveIpAllowlist')));
+  }
+
+  /// Produce a `SignedRequest` from `TRemoveIpAllowlistBody` by using the client's `stamp` function.
+  ///
+  /// See also: `RemoveIpAllowlist`.
+
+  Future<TSignedRequest> stampRemoveIpAllowlist({
+    required TRemoveIpAllowlistBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/remove_ip_allowlist';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_REMOVE_IP_ALLOWLIST',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Remove an organization feature. This activity must be approved by the current root quorum.
   ///
   /// Sign the provided `TRemoveOrganizationFeatureBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/remove_organization_feature).
@@ -4431,6 +7661,158 @@ class TurnkeyClient {
     );
   }
 
+  /// Restore a deleted TVC deployment.
+  ///
+  /// Sign the provided `TRestoreTvcDeploymentBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/restore_tvc_deployment).
+  ///
+  /// See also: `stampRestoreTvcDeployment`.
+
+  Future<TRestoreTvcDeploymentResponse> restoreTvcDeployment({
+    required TRestoreTvcDeploymentBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_RESTORE_TVC_DEPLOYMENT',
+    );
+    return await request<Map<String, dynamic>, TRestoreTvcDeploymentResponse>(
+        "/public/v1/submit/restore_tvc_deployment",
+        body,
+        (json) => TRestoreTvcDeploymentResponse.fromJson(
+            transformActivityResponse(json, 'RestoreTvcDeployment')));
+  }
+
+  /// Produce a `SignedRequest` from `TRestoreTvcDeploymentBody` by using the client's `stamp` function.
+  ///
+  /// See also: `RestoreTvcDeployment`.
+
+  Future<TSignedRequest> stampRestoreTvcDeployment({
+    required TRestoreTvcDeploymentBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/restore_tvc_deployment';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_RESTORE_TVC_DEPLOYMENT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Create or update IP allowlist and rules for organization or API key. The IP allowlist restricts API access to specific CIDR blocks. Organization-level allowlists apply to all API keys unless overridden by a key-specific allowlist.
+  ///
+  /// Sign the provided `TSetIpAllowlistBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/set_ip_allowlist).
+  ///
+  /// See also: `stampSetIpAllowlist`.
+
+  Future<TSetIpAllowlistResponse> setIpAllowlist({
+    required TSetIpAllowlistBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SET_IP_ALLOWLIST',
+    );
+    return await request<Map<String, dynamic>, TSetIpAllowlistResponse>(
+        "/public/v1/submit/set_ip_allowlist",
+        body,
+        (json) => TSetIpAllowlistResponse.fromJson(
+            transformActivityResponse(json, 'SetIpAllowlist')));
+  }
+
+  /// Produce a `SignedRequest` from `TSetIpAllowlistBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SetIpAllowlist`.
+
+  Future<TSignedRequest> stampSetIpAllowlist({
+    required TSetIpAllowlistBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/set_ip_allowlist';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SET_IP_ALLOWLIST',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Set whether an IP allowlist policy is enforced.
+  ///
+  /// Sign the provided `TSetIpAllowlistEnforcementBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/set_ip_allowlist_enforcement).
+  ///
+  /// See also: `stampSetIpAllowlistEnforcement`.
+
+  Future<TSetIpAllowlistEnforcementResponse> setIpAllowlistEnforcement({
+    required TSetIpAllowlistEnforcementBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT',
+    );
+    return await request<Map<String, dynamic>,
+            TSetIpAllowlistEnforcementResponse>(
+        "/public/v1/submit/set_ip_allowlist_enforcement",
+        body,
+        (json) => TSetIpAllowlistEnforcementResponse.fromJson(
+            transformActivityResponse(json, 'SetIpAllowlistEnforcement')));
+  }
+
+  /// Produce a `SignedRequest` from `TSetIpAllowlistEnforcementBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SetIpAllowlistEnforcement`.
+
+  Future<TSignedRequest> stampSetIpAllowlistEnforcement({
+    required TSetIpAllowlistEnforcementBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/set_ip_allowlist_enforcement';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Set an organization feature. This activity must be approved by the current root quorum.
   ///
   /// Sign the provided `TSetOrganizationFeatureBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/set_organization_feature).
@@ -4471,6 +7853,58 @@ class TurnkeyClient {
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
       activityType: 'ACTIVITY_TYPE_SET_ORGANIZATION_FEATURE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Set the live deployment for a TVC app.
+  ///
+  /// Sign the provided `TUpdateTvcAppLiveDeploymentBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/set_tvc_app_live_deployment).
+  ///
+  /// See also: `stampUpdateTvcAppLiveDeployment`.
+
+  Future<TUpdateTvcAppLiveDeploymentResponse> updateTvcAppLiveDeployment({
+    required TUpdateTvcAppLiveDeploymentBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_TVC_APP_LIVE_DEPLOYMENT',
+    );
+    return await request<Map<String, dynamic>,
+            TUpdateTvcAppLiveDeploymentResponse>(
+        "/public/v1/submit/set_tvc_app_live_deployment",
+        body,
+        (json) => TUpdateTvcAppLiveDeploymentResponse.fromJson(
+            transformActivityResponse(json, 'UpdateTvcAppLiveDeployment')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpdateTvcAppLiveDeploymentBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpdateTvcAppLiveDeployment`.
+
+  Future<TSignedRequest> stampUpdateTvcAppLiveDeployment({
+    required TUpdateTvcAppLiveDeploymentBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/set_tvc_app_live_deployment';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_TVC_APP_LIVE_DEPLOYMENT',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -4632,7 +8066,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Submit a transaction intent describing an SVM transaction you would like to broadcast.
+  /// Submit a transaction intent describing an SVM transaction you would like to broadcast. Supports single- and multi-signer intents via activity type versioning.
   ///
   /// Sign the provided `TSolSendTransactionBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/sol_send_transaction).
   ///
@@ -4647,7 +8081,7 @@ class TurnkeyClient {
           config.organizationId ??
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
-      activityType: 'ACTIVITY_TYPE_SOL_SEND_TRANSACTION',
+      activityType: 'ACTIVITY_TYPE_SOL_SEND_TRANSACTION_V2',
     );
     return await request<Map<String, dynamic>, TSolSendTransactionResponse>(
         "/public/v1/submit/sol_send_transaction",
@@ -4670,7 +8104,209 @@ class TurnkeyClient {
           config.organizationId ??
           (throw Exception(
               "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
-      activityType: 'ACTIVITY_TYPE_SOL_SEND_TRANSACTION',
+      activityType: 'ACTIVITY_TYPE_SOL_SEND_TRANSACTION_V2',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Construct receiver-side encrypted operator packages to claim a Spark transfer. Does not perform FROST signing.
+  ///
+  /// Sign the provided `TSparkClaimTransferBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/spark_claim_transfer).
+  ///
+  /// See also: `stampSparkClaimTransfer`.
+
+  Future<TSparkClaimTransferResponse> sparkClaimTransfer({
+    required TSparkClaimTransferBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_CLAIM_TRANSFER',
+    );
+    return await request<Map<String, dynamic>, TSparkClaimTransferResponse>(
+        "/public/v1/submit/spark_claim_transfer",
+        body,
+        (json) => TSparkClaimTransferResponse.fromJson(
+            transformActivityResponse(json, 'SparkClaimTransfer')));
+  }
+
+  /// Produce a `SignedRequest` from `TSparkClaimTransferBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SparkClaimTransfer`.
+
+  Future<TSignedRequest> stampSparkClaimTransfer({
+    required TSparkClaimTransferBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/spark_claim_transfer';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_CLAIM_TRANSFER',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Generate a Lightning preimage and distribute Feldman shares to operators for a Spark Lightning receive. Does not perform FROST signing.
+  ///
+  /// Sign the provided `TSparkPrepareLightningReceiveBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/spark_prepare_lightning_receive).
+  ///
+  /// See also: `stampSparkPrepareLightningReceive`.
+
+  Future<TSparkPrepareLightningReceiveResponse> sparkPrepareLightningReceive({
+    required TSparkPrepareLightningReceiveBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_PREPARE_LIGHTNING_RECEIVE',
+    );
+    return await request<Map<String, dynamic>,
+            TSparkPrepareLightningReceiveResponse>(
+        "/public/v1/submit/spark_prepare_lightning_receive",
+        body,
+        (json) => TSparkPrepareLightningReceiveResponse.fromJson(
+            transformActivityResponse(json, 'SparkPrepareLightningReceive')));
+  }
+
+  /// Produce a `SignedRequest` from `TSparkPrepareLightningReceiveBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SparkPrepareLightningReceive`.
+
+  Future<TSignedRequest> stampSparkPrepareLightningReceive({
+    required TSparkPrepareLightningReceiveBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/spark_prepare_lightning_receive';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_PREPARE_LIGHTNING_RECEIVE',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Construct sender-side encrypted operator packages for a Spark BTC transfer. Does not perform FROST signing.
+  ///
+  /// Sign the provided `TSparkPrepareTransferBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/spark_prepare_transfer).
+  ///
+  /// See also: `stampSparkPrepareTransfer`.
+
+  Future<TSparkPrepareTransferResponse> sparkPrepareTransfer({
+    required TSparkPrepareTransferBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_PREPARE_TRANSFER',
+    );
+    return await request<Map<String, dynamic>, TSparkPrepareTransferResponse>(
+        "/public/v1/submit/spark_prepare_transfer",
+        body,
+        (json) => TSparkPrepareTransferResponse.fromJson(
+            transformActivityResponse(json, 'SparkPrepareTransfer')));
+  }
+
+  /// Produce a `SignedRequest` from `TSparkPrepareTransferBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SparkPrepareTransfer`.
+
+  Future<TSignedRequest> stampSparkPrepareTransfer({
+    required TSparkPrepareTransferBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/spark_prepare_transfer';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_PREPARE_TRANSFER',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Perform pure FROST partial signing for a Spark wallet. Produces partial signatures without constructing operator packages.
+  ///
+  /// Sign the provided `TSparkSignFrostBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/spark_sign_frost).
+  ///
+  /// See also: `stampSparkSignFrost`.
+
+  Future<TSparkSignFrostResponse> sparkSignFrost({
+    required TSparkSignFrostBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_SIGN_FROST',
+    );
+    return await request<Map<String, dynamic>, TSparkSignFrostResponse>(
+        "/public/v1/submit/spark_sign_frost",
+        body,
+        (json) => TSparkSignFrostResponse.fromJson(
+            transformActivityResponse(json, 'SparkSignFrost')));
+  }
+
+  /// Produce a `SignedRequest` from `TSparkSignFrostBody` by using the client's `stamp` function.
+  ///
+  /// See also: `SparkSignFrost`.
+
+  Future<TSignedRequest> stampSparkSignFrost({
+    required TSparkSignFrostBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/spark_sign_frost';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_SPARK_SIGN_FROST',
     );
     final bodyJson = jsonEncode(body);
     final stamp = await stamper.stamp(bodyJson);
@@ -4732,11 +8368,13 @@ class TurnkeyClient {
     );
   }
 
-  /// Update a fiat on ramp provider credential
+  /// Deprecated: use UpdateFiatRampCredential.
   ///
   /// Sign the provided `TUpdateFiatOnRampCredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/update_fiat_on_ramp_credential).
   ///
   /// See also: `stampUpdateFiatOnRampCredential`.
+  ///
+  /// @deprecated
 
   Future<TUpdateFiatOnRampCredentialResponse> updateFiatOnRampCredential({
     required TUpdateFiatOnRampCredentialBody input,
@@ -4760,6 +8398,8 @@ class TurnkeyClient {
   /// Produce a `SignedRequest` from `TUpdateFiatOnRampCredentialBody` by using the client's `stamp` function.
   ///
   /// See also: `UpdateFiatOnRampCredential`.
+  ///
+  /// @deprecated
 
   Future<TSignedRequest> stampUpdateFiatOnRampCredential({
     required TUpdateFiatOnRampCredentialBody input,
@@ -4784,7 +8424,160 @@ class TurnkeyClient {
     );
   }
 
-  /// Update an OAuth 2.0 provider credential
+  /// Update a fiat ramp provider credential.
+  ///
+  /// Sign the provided `TUpdateFiatRampCredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/update_fiat_ramp_credential).
+  ///
+  /// See also: `stampUpdateFiatRampCredential`.
+
+  Future<TUpdateFiatRampCredentialResponse> updateFiatRampCredential({
+    required TUpdateFiatRampCredentialBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL',
+    );
+    return await request<Map<String, dynamic>,
+            TUpdateFiatRampCredentialResponse>(
+        "/public/v1/submit/update_fiat_ramp_credential",
+        body,
+        (json) => TUpdateFiatRampCredentialResponse.fromJson(
+            transformActivityResponse(json, 'UpdateFiatRampCredential')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpdateFiatRampCredentialBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpdateFiatRampCredential`.
+
+  Future<TSignedRequest> stampUpdateFiatRampCredential({
+    required TUpdateFiatRampCredentialBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/update_fiat_ramp_credential';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Add and remove CIDRs on an IP allowlist policy.
+  ///
+  /// Sign the provided `TUpdateIpAllowlistRulesBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/update_ip_allowlist_rules).
+  ///
+  /// See also: `stampUpdateIpAllowlistRules`.
+
+  Future<TUpdateIpAllowlistRulesResponse> updateIpAllowlistRules({
+    required TUpdateIpAllowlistRulesBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES',
+    );
+    return await request<Map<String, dynamic>, TUpdateIpAllowlistRulesResponse>(
+        "/public/v1/submit/update_ip_allowlist_rules",
+        body,
+        (json) => TUpdateIpAllowlistRulesResponse.fromJson(
+            transformActivityResponse(json, 'UpdateIpAllowlistRules')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpdateIpAllowlistRulesBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpdateIpAllowlistRules`.
+
+  Future<TSignedRequest> stampUpdateIpAllowlistRules({
+    required TUpdateIpAllowlistRulesBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/update_ip_allowlist_rules';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Update an MFA policy for a user.
+  ///
+  /// Sign the provided `TUpdateMfaPolicyBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/update_mfa_policy).
+  ///
+  /// See also: `stampUpdateMfaPolicy`.
+
+  Future<TUpdateMfaPolicyResponse> updateMfaPolicy({
+    required TUpdateMfaPolicyBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_MFA_POLICY',
+    );
+    return await request<Map<String, dynamic>, TUpdateMfaPolicyResponse>(
+        "/public/v1/submit/update_mfa_policy",
+        body,
+        (json) => TUpdateMfaPolicyResponse.fromJson(
+            transformActivityResponse(json, 'UpdateMfaPolicy')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpdateMfaPolicyBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpdateMfaPolicy`.
+
+  Future<TSignedRequest> stampUpdateMfaPolicy({
+    required TUpdateMfaPolicyBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/update_mfa_policy';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPDATE_MFA_POLICY',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Update an OAuth 2.0 provider credential.
   ///
   /// Sign the provided `TUpdateOauth2CredentialBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/update_oauth2_credential).
   ///
@@ -5388,6 +9181,163 @@ class TurnkeyClient {
     );
   }
 
+  /// Enable or disable swap configuration for an organization.
+  ///
+  /// Sign the provided `TUpsertSwapConfigBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/upsert_swap_config).
+  ///
+  /// See also: `stampUpsertSwapConfig`.
+
+  Future<TUpsertSwapConfigResponse> upsertSwapConfig({
+    required TUpsertSwapConfigBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_CONFIG',
+    );
+    return await request<Map<String, dynamic>, TUpsertSwapConfigResponse>(
+        "/public/v1/submit/upsert_swap_config",
+        body,
+        (json) => TUpsertSwapConfigResponse.fromJson(
+            transformActivityResponse(json, 'UpsertSwapConfig')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpsertSwapConfigBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpsertSwapConfig`.
+
+  Future<TSignedRequest> stampUpsertSwapConfig({
+    required TUpsertSwapConfigBody input,
+  }) async {
+    final fullUrl = '${config.baseUrl}/public/v1/submit/upsert_swap_config';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_CONFIG',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Replace this feature's spending window. Requires the billing parent's signed permission and activity authorization.
+  ///
+  /// Sign the provided `TUpsertSwapFeeSponsorshipLimitConfigBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/upsert_swap_fee_sponsorship_limit_config).
+  ///
+  /// See also: `stampUpsertSwapFeeSponsorshipLimitConfig`.
+
+  Future<TUpsertSwapFeeSponsorshipLimitConfigResponse>
+      upsertSwapFeeSponsorshipLimitConfig({
+    required TUpsertSwapFeeSponsorshipLimitConfigBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_FEE_SPONSORSHIP_LIMIT_CONFIG',
+    );
+    return await request<Map<String, dynamic>,
+            TUpsertSwapFeeSponsorshipLimitConfigResponse>(
+        "/public/v1/submit/upsert_swap_fee_sponsorship_limit_config",
+        body,
+        (json) => TUpsertSwapFeeSponsorshipLimitConfigResponse.fromJson(
+            transformActivityResponse(
+                json, 'UpsertSwapFeeSponsorshipLimitConfig')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpsertSwapFeeSponsorshipLimitConfigBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpsertSwapFeeSponsorshipLimitConfig`.
+
+  Future<TSignedRequest> stampUpsertSwapFeeSponsorshipLimitConfig({
+    required TUpsertSwapFeeSponsorshipLimitConfigBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/upsert_swap_fee_sponsorship_limit_config';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_FEE_SPONSORSHIP_LIMIT_CONFIG',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Replace this feature's spending window. Requires the billing parent's signed permission and activity authorization.
+  ///
+  /// Sign the provided `TUpsertSwapFixedRateLimitConfigBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/upsert_swap_fixed_rate_limit_config).
+  ///
+  /// See also: `stampUpsertSwapFixedRateLimitConfig`.
+
+  Future<TUpsertSwapFixedRateLimitConfigResponse>
+      upsertSwapFixedRateLimitConfig({
+    required TUpsertSwapFixedRateLimitConfigBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_FIXED_RATE_LIMIT_CONFIG',
+    );
+    return await request<Map<String, dynamic>,
+            TUpsertSwapFixedRateLimitConfigResponse>(
+        "/public/v1/submit/upsert_swap_fixed_rate_limit_config",
+        body,
+        (json) => TUpsertSwapFixedRateLimitConfigResponse.fromJson(
+            transformActivityResponse(json, 'UpsertSwapFixedRateLimitConfig')));
+  }
+
+  /// Produce a `SignedRequest` from `TUpsertSwapFixedRateLimitConfigBody` by using the client's `stamp` function.
+  ///
+  /// See also: `UpsertSwapFixedRateLimitConfig`.
+
+  Future<TSignedRequest> stampUpsertSwapFixedRateLimitConfig({
+    required TUpsertSwapFixedRateLimitConfigBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/upsert_swap_fixed_rate_limit_config';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_UPSERT_SWAP_FIXED_RATE_LIMIT_CONFIG',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
   /// Verify a generic OTP.
   ///
   /// Sign the provided `TVerifyOtpBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/verify_otp).
@@ -5438,6 +9388,60 @@ class TurnkeyClient {
     );
   }
 
+  /// Verify a SIWE or SIWS login and return an enclave-signed wallet verification token.
+  ///
+  /// Sign the provided `TVerifyWalletAuthenticatorBody` with the client's `stamp` function and submit the request (POST /public/v1/submit/verify_wallet_authenticator).
+  ///
+  /// See also: `stampVerifyWalletAuthenticator`.
+
+  Future<TVerifyWalletAuthenticatorResponse> verifyWalletAuthenticator({
+    required TVerifyWalletAuthenticatorBody input,
+  }) async {
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR',
+    );
+    return await request<Map<String, dynamic>,
+            TVerifyWalletAuthenticatorResponse>(
+        "/public/v1/submit/verify_wallet_authenticator",
+        body,
+        (json) => TVerifyWalletAuthenticatorResponse.fromJson(
+            transformActivityResponse(json, 'VerifyWalletAuthenticator')));
+  }
+
+  /// Produce a `SignedRequest` from `TVerifyWalletAuthenticatorBody` by using the client's `stamp` function.
+  ///
+  /// See also: `VerifyWalletAuthenticator`.
+
+  Future<TSignedRequest> stampVerifyWalletAuthenticator({
+    required TVerifyWalletAuthenticatorBody input,
+  }) async {
+    final fullUrl =
+        '${config.baseUrl}/public/v1/submit/verify_wallet_authenticator';
+    final body = packActivityBody(
+      bodyJson: input.toJson(),
+      fallbackOrganizationId: input.organizationId ??
+          config.organizationId ??
+          (throw Exception(
+              "Missing organization ID, please pass in a sub-organizationId or instantiate the client with one.")),
+      activityType: 'ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR',
+    );
+    final bodyJson = jsonEncode(body);
+    final stamp = await stamper.stamp(bodyJson);
+
+    return TSignedRequest(
+      body: bodyJson,
+      stamp: stamp,
+      url: fullUrl,
+    );
+  }
+
+  /// Internal no-op endpoint used to force generation of types not otherwise referenced by a public request or response. Not intended for use.
+  ///
   /// Sign the provided `TNOOPCodegenAnchorBody` with the client's `stamp` function and submit the request (POST /tkhq/api/v1/noop-codegen-anchor).
   ///
   /// See also: `stampNOOPCodegenAnchor`.
@@ -5469,7 +9473,7 @@ class TurnkeyClient {
     );
   }
 
-  /// Return organization id associated with a given phone number, email, public key, credential ID or OIDC token.
+  /// Return organization id associated with a given phone number, email, public key, credential ID, OIDC token, or wallet authenticator.
   ///
   /// Sign the provided `ProxyTGetAccountBody` with the client's `stamp` function and submit the request (POST /v1/account).
   ///
@@ -5487,11 +9491,33 @@ class TurnkeyClient {
   ///
   /// See also: `GetAccount`.
 
-  /// Authenticate with an OAuth 2.0 provider and receive an OIDC token issued by Turnkey in response.
+  /// Initialize an encryption target for OAuth 2.0 authentication.
+  ///
+  /// Sign the provided `ProxyTInitOAuth2AuthenticateV2Body` with the client's `stamp` function and submit the request (POST /v1/init_oauth2_authenticate_v2).
+  ///
+  /// See also: `stampInitOAuth2AuthenticateV2`.
+
+  Future<ProxyTInitOAuth2AuthenticateV2Response> proxyInitOAuth2AuthenticateV2({
+    required ProxyTInitOAuth2AuthenticateV2Body input,
+  }) async {
+    return await authProxyRequest<ProxyTInitOAuth2AuthenticateV2Body,
+            ProxyTInitOAuth2AuthenticateV2Response>(
+        "/v1/init_oauth2_authenticate_v2",
+        input,
+        (json) => ProxyTInitOAuth2AuthenticateV2Response.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTInitOAuth2AuthenticateV2Body` by using the client's `stamp` function.
+  ///
+  /// See also: `InitOAuth2AuthenticateV2`.
+
+  /// Deprecated: use InitOAuth2AuthenticateV2 and OAuth2AuthenticateV2.
   ///
   /// Sign the provided `ProxyTOAuth2AuthenticateBody` with the client's `stamp` function and submit the request (POST /v1/oauth2_authenticate).
   ///
   /// See also: `stampOAuth2Authenticate`.
+  ///
+  /// @deprecated
 
   Future<ProxyTOAuth2AuthenticateResponse> proxyOAuth2Authenticate({
     required ProxyTOAuth2AuthenticateBody input,
@@ -5504,6 +9530,26 @@ class TurnkeyClient {
   /// Produce a `SignedRequest` from `ProxyTOAuth2AuthenticateBody` by using the client's `stamp` function.
   ///
   /// See also: `OAuth2Authenticate`.
+  ///
+  /// @deprecated
+
+  /// Authenticate with an OAuth 2.0 provider using encrypted client inputs and receive a Turnkey OIDC token.
+  ///
+  /// Sign the provided `ProxyTOAuth2AuthenticateV2Body` with the client's `stamp` function and submit the request (POST /v1/oauth2_authenticate_v2).
+  ///
+  /// See also: `stampOAuth2AuthenticateV2`.
+
+  Future<ProxyTOAuth2AuthenticateV2Response> proxyOAuth2AuthenticateV2({
+    required ProxyTOAuth2AuthenticateV2Body input,
+  }) async {
+    return await authProxyRequest<ProxyTOAuth2AuthenticateV2Body,
+            ProxyTOAuth2AuthenticateV2Response>("/v1/oauth2_authenticate_v2",
+        input, (json) => ProxyTOAuth2AuthenticateV2Response.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTOAuth2AuthenticateV2Body` by using the client's `stamp` function.
+  ///
+  /// See also: `OAuth2AuthenticateV2`.
 
   /// Login using an OIDC token and public key.
   ///
@@ -5633,6 +9679,24 @@ class TurnkeyClient {
   ///
   /// See also: `VerifyOtpV2`.
 
+  /// Verify the OTP code previously sent to the user's contact and return a generic verification token.
+  ///
+  /// Sign the provided `ProxyTVerifyOtpV3Body` with the client's `stamp` function and submit the request (POST /v1/otp_verify_v3).
+  ///
+  /// See also: `stampVerifyOtpV3`.
+
+  Future<ProxyTVerifyOtpV3Response> proxyVerifyOtpV3({
+    required ProxyTVerifyOtpV3Body input,
+  }) async {
+    return await authProxyRequest<ProxyTVerifyOtpV3Body,
+            ProxyTVerifyOtpV3Response>("/v1/otp_verify_v3", input,
+        (json) => ProxyTVerifyOtpV3Response.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTVerifyOtpV3Body` by using the client's `stamp` function.
+  ///
+  /// See also: `VerifyOtpV3`.
+
   /// Onboard a new user.
   ///
   /// Sign the provided `ProxyTSignupBody` with the client's `stamp` function and submit the request (POST /v1/signup).
@@ -5668,6 +9732,66 @@ class TurnkeyClient {
   /// Produce a `SignedRequest` from `ProxyTSignupV2Body` by using the client's `stamp` function.
   ///
   /// See also: `SignupV2`.
+
+  /// Onboard a new user.
+  ///
+  /// Sign the provided `ProxyTSignupV3Body` with the client's `stamp` function and submit the request (POST /v1/signup_v3).
+  ///
+  /// See also: `stampSignupV3`.
+
+  Future<ProxyTSignupV3Response> proxySignupV3({
+    required ProxyTSignupV3Body input,
+  }) async {
+    return await authProxyRequest<ProxyTSignupV3Body, ProxyTSignupV3Response>(
+        "/v1/signup_v3",
+        input,
+        (json) => ProxyTSignupV3Response.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTSignupV3Body` by using the client's `stamp` function.
+  ///
+  /// See also: `SignupV3`.
+
+  /// Verify a SIWE or SIWS login and return an enclave-signed wallet verification token.
+  ///
+  /// Sign the provided `ProxyTVerifyWalletAuthenticatorBody` with the client's `stamp` function and submit the request (POST /v1/verify_wallet_authenticator).
+  ///
+  /// See also: `stampVerifyWalletAuthenticator`.
+
+  Future<ProxyTVerifyWalletAuthenticatorResponse>
+      proxyVerifyWalletAuthenticator({
+    required ProxyTVerifyWalletAuthenticatorBody input,
+  }) async {
+    return await authProxyRequest<ProxyTVerifyWalletAuthenticatorBody,
+            ProxyTVerifyWalletAuthenticatorResponse>(
+        "/v1/verify_wallet_authenticator",
+        input,
+        (json) => ProxyTVerifyWalletAuthenticatorResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTVerifyWalletAuthenticatorBody` by using the client's `stamp` function.
+  ///
+  /// See also: `VerifyWalletAuthenticator`.
+
+  /// Get client parameters needed to initialize WalletKit flows, such as a client token for the calling organization.
+  ///
+  /// Sign the provided `ProxyTGetWalletKitClientParamsBody` with the client's `stamp` function and submit the request (POST /v1/wallet_kit_client_params).
+  ///
+  /// See also: `stampGetWalletKitClientParams`.
+
+  Future<ProxyTGetWalletKitClientParamsResponse> proxyGetWalletKitClientParams({
+    required ProxyTGetWalletKitClientParamsBody input,
+  }) async {
+    return await authProxyRequest<ProxyTGetWalletKitClientParamsBody,
+            ProxyTGetWalletKitClientParamsResponse>(
+        "/v1/wallet_kit_client_params",
+        input,
+        (json) => ProxyTGetWalletKitClientParamsResponse.fromJson(json));
+  }
+
+  /// Produce a `SignedRequest` from `ProxyTGetWalletKitClientParamsBody` by using the client's `stamp` function.
+  ///
+  /// See also: `GetWalletKitClientParams`.
 
   /// Get wallet kit settings and feature toggles for the calling organization.
   ///
