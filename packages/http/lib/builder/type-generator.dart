@@ -876,7 +876,14 @@ void generateTypesFromSwagger() {
 
   // ----- DEFINITIONS (Enums + Classes) -----
   out.writeln('// --- Base definitions ---');
-  final defs = (swaggerMain['definitions'] as Map).cast<String, dynamic>();
+  final defs = Map<String, dynamic>.of(swaggerMain['definitions']);
+  final proxyDefs = swaggerAuth['definitions'] as Map<String, dynamic>;
+  // `generateApiTypes` emits proxy request and response shapes separately.
+  for (final entry in proxyDefs.entries) {
+    final name = entry.key;
+    if (name.endsWith('Request') || name.endsWith('Response')) continue;
+    defs.putIfAbsent(name, () => entry.value);
+  }
 
   // Emit enums first so classes can reference them
   for (final entry in defs.entries) {
