@@ -4,8 +4,8 @@ import 'package:base58check/base58check.dart';
 import 'package:cryptography/cryptography.dart' as crypto;
 import 'package:turnkey_encoding/turnkey_encoding.dart';
 import 'constant.dart';
-import 'crypto.dart';
 import 'hpke.dart';
+import 'p256.dart';
 import 'package:bs58/bs58.dart';
 
 /// Decrypts an encrypted email authentication/recovery or OAuth credential bundle.
@@ -364,4 +364,38 @@ Future<String> encryptOtpCodeToBundle({
     targetKeyBuf: targetKeyBuf,
   );
   return formatHpkeBuf(encryptedBuf);
+}
+
+/// Decodes a private key based on the specified format.
+///
+/// Parameters:
+/// - [privateKey]: The private key to decode.
+/// - [keyFormat]: The format of the private key (e.g., "SOLANA", "HEXADECIMAL").
+///
+/// Returns:
+/// - A [Uint8List] representing the decoded private key.
+///
+/// Throws:
+/// - [Exception]: If the key length is invalid for the "SOLANA" format.
+Uint8List decodeKey(String privateKey, String keyFormat) {
+  switch (keyFormat) {
+    case "SOLANA":
+      final decodedKeyBytes = base58.decode(privateKey);
+      if (decodedKeyBytes.length != 64) {
+        throw Exception(
+            'Invalid key length. Expected 64 bytes. Got ${decodedKeyBytes.length}.');
+      }
+      return Uint8List.fromList(decodedKeyBytes.sublist(0, 32));
+    case "HEXADECIMAL":
+      if (privateKey.startsWith("0x")) {
+        return uint8ArrayFromHexString(privateKey.substring(2));
+      }
+      return uint8ArrayFromHexString(privateKey);
+    default:
+      print('Invalid key format: $keyFormat. Defaulting to HEXADECIMAL.');
+      if (privateKey.startsWith("0x")) {
+        return uint8ArrayFromHexString(privateKey.substring(2));
+      }
+      return uint8ArrayFromHexString(privateKey);
+  }
 }
