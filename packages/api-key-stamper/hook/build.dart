@@ -14,7 +14,7 @@ void main(List<String> args) async {
     await CBuilder.library(
       name: 'turnkey_mldsa',
       // Must match the Dart file that declares the @Native bindings.
-      assetName: 'src/mldsa44_bindings.dart',
+      assetName: 'src/mldsa/bindings.dart',
       sources: ['third_party/mldsa-native/mldsa/mldsa_native.c', 'src/shim.c'],
       includes: ['src', 'third_party/mldsa-native'],
       defines: {'MLD_CONFIG_FILE': '"turnkey_mldsa_config.h"'},

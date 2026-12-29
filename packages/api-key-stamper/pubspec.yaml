@@ -21,9 +21,12 @@ dependencies:
   code_assets: ^2.2.0
   hooks: ^2.2.0
   native_toolchain_c: ^0.19.5
+  # Native memory allocation for the ML-DSA FFI wrapper (lib/src/mldsa/).
+  ffi: ^2.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   build_runner: ^2.4.0
   build_test: ^3.0.0
+  test: ^1.25.0
