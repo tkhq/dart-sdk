@@ -4,7 +4,7 @@ version: 0.2.2
 repository: https://github.com/tkhq/dart-sdk
 
 environment:
-  sdk: ^3.6.1
+  sdk: ^3.10.0
 
 resolution: workspace
 
@@ -17,6 +17,10 @@ dependencies:
   turnkey_http: ^2.0.0
   turnkey_encoding: ^0.1.1
   turnkey_crypto: ^0.2.0
+  # Build hook: compiles the vendored mldsa-native C (see hook/build.dart).
+  code_assets: ^2.2.0
+  hooks: ^2.2.0
+  native_toolchain_c: ^0.19.5
 
 dev_dependencies:
   flutter_test:
