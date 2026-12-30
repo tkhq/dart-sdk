@@ -17,7 +17,10 @@ Files under mldsa/ are unmodified. Turnkey's config and modifications live outsi
 
     git clone https://github.com/pq-code-package/mldsa-native /tmp/mldsa-native
     git -C /tmp/mldsa-native checkout c9999d77599a9f0f0281ad745ad59a83f177b22c
-    diff -r -x native /tmp/mldsa-native/mldsa/src packages/api-key-stamper/third_party/mldsa-native/mldsa/src
+    diff -r -x native -x README.md -x mldsa_native_asm.S -x LICENSE /tmp/mldsa-native/mldsa packages/api-key-stamper/third_party/mldsa-native/mldsa
+    cmp /tmp/mldsa-native/LICENSE packages/api-key-stamper/third_party/mldsa-native/mldsa/LICENSE
+
+Both commands print nothing when the copy matches upstream.
 
 ## Updating
 

@@ -30,15 +30,15 @@ void _validate(ApiKeySignature signature) {
       if (derHex.isEmpty) {
         throw Exception('P-256 signing produced an empty signature');
       }
-    case MlDsaSignature(:final publicKey, :final bytes):
-      if (publicKey.length != mldsa44.mlDsa44PublicKeyBytes) {
+    case MldsaSignature(:final publicKey, :final bytes):
+      if (publicKey.length != mldsa44.mldsa44PublicKeyBytes) {
         throw Exception(
-          'Bad API key. Expected a ${mldsa44.mlDsa44PublicKeyBytes}-byte ML-DSA-44 public key, got ${publicKey.length} bytes',
+          'Bad API key. Expected a ${mldsa44.mldsa44PublicKeyBytes}-byte ML-DSA-44 public key, got ${publicKey.length} bytes',
         );
       }
-      if (bytes.length != mldsa44.mlDsa44SignatureBytes) {
+      if (bytes.length != mldsa44.mldsa44SignatureBytes) {
         throw Exception(
-          'ML-DSA-44 signing produced ${bytes.length} bytes, expected ${mldsa44.mlDsa44SignatureBytes}',
+          'ML-DSA-44 signing produced ${bytes.length} bytes, expected ${mldsa44.mldsa44SignatureBytes}',
         );
       }
   }

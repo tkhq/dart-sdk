@@ -43,7 +43,7 @@ class ApiKeyStamper implements TStamper {
         privateKey: apiPrivateKey,
         content: content,
       ),
-      ApiKeyAlgorithm.mlDsa44 => mlDsaStampSignature(
+      ApiKeyAlgorithm.mlDsa44 => mldsaStampSignature(
         publicKey: apiPublicKey,
         privateKey: apiPrivateKey,
         content: content,

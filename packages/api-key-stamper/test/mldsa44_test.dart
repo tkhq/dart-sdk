@@ -54,8 +54,8 @@ void main() {
 
     test('sizes match FIPS 204', () {
       final result = mldsa.sign(_message, _seed);
-      expect(result.publicKey.length, mldsa.mlDsa44PublicKeyBytes);
-      expect(result.signature.length, mldsa.mlDsa44SignatureBytes);
+      expect(result.publicKey.length, mldsa.mldsa44PublicKeyBytes);
+      expect(result.signature.length, mldsa.mldsa44SignatureBytes);
     });
 
     test('signatures are hedged (random each time)', () {

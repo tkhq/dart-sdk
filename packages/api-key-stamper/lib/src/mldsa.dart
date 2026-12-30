@@ -8,14 +8,14 @@ import 'mldsa/mldsa44.dart' as mldsa44;
 
 /// [privateKey] is the 32-byte seed in hex. Signs the raw [content], not a
 /// digest.
-MlDsaSignature mlDsaStampSignature({
+MldsaSignature mldsaStampSignature({
   required String publicKey,
   required String privateKey,
   required String content,
 }) {
-  if (privateKey.length != mldsa44.mlDsa44SeedBytes * 2) {
+  if (privateKey.length != mldsa44.mldsa44SeedBytes * 2) {
     throw Exception(
-      'Bad API key. Expected a ${mldsa44.mlDsa44SeedBytes}-byte ML-DSA-44 private key (${mldsa44.mlDsa44SeedBytes * 2} hex characters), got ${privateKey.length} characters',
+      'Bad API key. Expected a ${mldsa44.mldsa44SeedBytes}-byte ML-DSA-44 private key (${mldsa44.mldsa44SeedBytes * 2} hex characters), got ${privateKey.length} characters',
     );
   }
   final Uint8List seed;
@@ -25,7 +25,7 @@ MlDsaSignature mlDsaStampSignature({
     throw Exception('Bad API key. Private key is not hex');
   }
 
-  final mldsa44.MlDsa44Signed result;
+  final mldsa44.Mldsa44Signed result;
   try {
     result = mldsa44.sign(Uint8List.fromList(utf8.encode(content)), seed);
   } finally {
@@ -38,5 +38,5 @@ MlDsaSignature mlDsaStampSignature({
       'Bad API key. Expected to get public key $publicKey, got $derivedPublicKey',
     );
   }
-  return MlDsaSignature(publicKey: result.publicKey, bytes: result.signature);
+  return MldsaSignature(publicKey: result.publicKey, bytes: result.signature);
 }

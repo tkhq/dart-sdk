@@ -18,7 +18,7 @@ const _body = '{"organizationId":"local"}';
 final _seed = uint8ArrayFromHexString(_seedHex);
 final _publicKeyHex = uint8ArrayToHexString(mldsa.publicKey(_seed));
 
-ApiKeyStamper _mlDsaStamper({String? publicKey, String? privateKey}) =>
+ApiKeyStamper _mldsaStamper({String? publicKey, String? privateKey}) =>
     ApiKeyStamper(
       ApiKeyStamperConfig(
         apiPublicKey: publicKey ?? _publicKeyHex,
@@ -39,7 +39,7 @@ Uint8List _signatureBytes(Map<String, dynamic> stamp) {
 void main() {
   group('ML-DSA-44 stamping', () {
     test('stamp uses the SHA-256 key id for the fixed seed', () async {
-      final result = await _mlDsaStamper().stamp(_body);
+      final result = await _mldsaStamper().stamp(_body);
       final stamp = _decodeStamp(result.stampHeaderValue);
 
       expect(result.stampHeaderName, 'X-Stamp');
@@ -47,7 +47,7 @@ void main() {
       expect(stamp['scheme'], 'SIGNATURE_SCHEME_TK_API_ML_DSA_44');
 
       final signature = _signatureBytes(stamp);
-      expect(signature.length, mldsa.mlDsa44SignatureBytes);
+      expect(signature.length, mldsa.mldsa44SignatureBytes);
       expect(
         mldsa.verify(
           signature,
@@ -59,7 +59,7 @@ void main() {
     });
 
     test('signature is unpadded base64url', () async {
-      final result = await _mlDsaStamper().stamp(_body);
+      final result = await _mldsaStamper().stamp(_body);
       final encoded = _decodeStamp(result.stampHeaderValue)['signature'];
       expect(encoded, isNot(contains('=')));
       expect(encoded, isNot(contains('+')));
@@ -67,7 +67,7 @@ void main() {
     });
 
     test('stamp signs the raw body, not its digest', () async {
-      final result = await _mlDsaStamper().stamp(_body);
+      final result = await _mldsaStamper().stamp(_body);
       final signature = _signatureBytes(_decodeStamp(result.stampHeaderValue));
       final digest = Uint8List.fromList(
         sha256.convert(utf8.encode(_body)).bytes,
@@ -83,13 +83,13 @@ void main() {
     });
 
     test('uppercase public key is accepted', () async {
-      final stamper = _mlDsaStamper(publicKey: _publicKeyHex.toUpperCase());
+      final stamper = _mldsaStamper(publicKey: _publicKeyHex.toUpperCase());
       final result = await stamper.stamp(_body);
       expect(_decodeStamp(result.stampHeaderValue)['publicKey'], _keyId);
     });
 
     test('stamps differ each time', () async {
-      final stamper = _mlDsaStamper();
+      final stamper = _mldsaStamper();
       final a = _decodeStamp((await stamper.stamp(_body)).stampHeaderValue);
       final b = _decodeStamp((await stamper.stamp(_body)).stampHeaderValue);
       expect(a['signature'], isNot(b['signature']));
@@ -100,7 +100,7 @@ void main() {
         mldsa.publicKey(Uint8List(32)..fillRange(0, 32, 7)),
       );
       expect(
-        () => _mlDsaStamper(publicKey: other).stamp(_body),
+        () => _mldsaStamper(publicKey: other).stamp(_body),
         throwsA(isA<Exception>()),
       );
     });
@@ -114,7 +114,7 @@ void main() {
       ];
       for (final seed in badSeeds) {
         expect(
-          () => _mlDsaStamper(privateKey: seed).stamp(_body),
+          () => _mldsaStamper(privateKey: seed).stamp(_body),
           throwsA(isA<Exception>()),
           reason: 'seed "$seed" should be rejected',
         );
@@ -123,7 +123,7 @@ void main() {
 
     test('sign is rejected for ML-DSA-44', () async {
       expect(
-        () => _mlDsaStamper().sign('hello', SignatureFormat.der),
+        () => _mldsaStamper().sign('hello', SignatureFormat.der),
         throwsA(isA<Exception>()),
       );
     });

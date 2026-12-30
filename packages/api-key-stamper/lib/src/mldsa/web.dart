@@ -11,7 +11,7 @@ Never _unsupported() =>
 
 Uint8List publicKey(Uint8List seed) => _unsupported();
 
-MlDsa44Signed sign(Uint8List message, Uint8List seed) => _unsupported();
+Mldsa44Signed sign(Uint8List message, Uint8List seed) => _unsupported();
 
 bool verify(
   Uint8List signature, {

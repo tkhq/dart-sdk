@@ -15,24 +15,24 @@ const int _rndBytes = 32;
 final Random _random = Random.secure();
 
 Uint8List publicKey(Uint8List seed) {
-  _requireLength('seed', seed, mlDsa44SeedBytes);
+  _requireLength('seed', seed, mldsa44SeedBytes);
   return using((arena) {
     final seedPtr = _copyIn(arena, seed);
-    final pkPtr = arena<Uint8>(mlDsa44PublicKeyBytes);
+    final pkPtr = arena<Uint8>(mldsa44PublicKeyBytes);
     try {
       final rc = tkMldsa44PublicKeyFromSeed(pkPtr, seedPtr);
       if (rc != 0) {
-        throw MlDsa44Exception('public key derivation failed ($rc)');
+        throw Mldsa44Exception('public key derivation failed ($rc)');
       }
-      return _copyOut(pkPtr, mlDsa44PublicKeyBytes);
+      return _copyOut(pkPtr, mldsa44PublicKeyBytes);
     } finally {
-      _zero(seedPtr, mlDsa44SeedBytes);
+      _zero(seedPtr, mldsa44SeedBytes);
     }
   });
 }
 
 /// Hedged signing with an empty context.
-MlDsa44Signed sign(Uint8List message, Uint8List seed) {
+Mldsa44Signed sign(Uint8List message, Uint8List seed) {
   final rnd = Uint8List(_rndBytes);
   for (var i = 0; i < _rndBytes; i++) {
     rnd[i] = _random.nextInt(256);
@@ -45,15 +45,15 @@ MlDsa44Signed sign(Uint8List message, Uint8List seed) {
 }
 
 /// Tests only. Use [sign] everywhere else.
-MlDsa44Signed signWithRnd(Uint8List message, Uint8List seed, Uint8List rnd) {
-  _requireLength('seed', seed, mlDsa44SeedBytes);
+Mldsa44Signed signWithRnd(Uint8List message, Uint8List seed, Uint8List rnd) {
+  _requireLength('seed', seed, mldsa44SeedBytes);
   _requireLength('rnd', rnd, _rndBytes);
   return using((arena) {
     final seedPtr = _copyIn(arena, seed);
     final rndPtr = _copyIn(arena, rnd);
     final msgPtr = _copyIn(arena, message);
-    final sigPtr = arena<Uint8>(mlDsa44SignatureBytes);
-    final pkPtr = arena<Uint8>(mlDsa44PublicKeyBytes);
+    final sigPtr = arena<Uint8>(mldsa44SignatureBytes);
+    final pkPtr = arena<Uint8>(mldsa44PublicKeyBytes);
     try {
       final rc = tkMldsa44SignWithSeed(
         sigPtr,
@@ -64,14 +64,14 @@ MlDsa44Signed signWithRnd(Uint8List message, Uint8List seed, Uint8List rnd) {
         rndPtr,
       );
       if (rc != 0) {
-        throw MlDsa44Exception('signing failed ($rc)');
+        throw Mldsa44Exception('signing failed ($rc)');
       }
       return (
-        publicKey: _copyOut(pkPtr, mlDsa44PublicKeyBytes),
-        signature: _copyOut(sigPtr, mlDsa44SignatureBytes),
+        publicKey: _copyOut(pkPtr, mldsa44PublicKeyBytes),
+        signature: _copyOut(sigPtr, mldsa44SignatureBytes),
       );
     } finally {
-      _zero(seedPtr, mlDsa44SeedBytes);
+      _zero(seedPtr, mldsa44SeedBytes);
       _zero(rndPtr, _rndBytes);
     }
   });
@@ -82,8 +82,8 @@ bool verify(
   required Uint8List message,
   required Uint8List publicKey,
 }) {
-  if (signature.length != mlDsa44SignatureBytes ||
-      publicKey.length != mlDsa44PublicKeyBytes) {
+  if (signature.length != mldsa44SignatureBytes ||
+      publicKey.length != mldsa44PublicKeyBytes) {
     return false;
   }
   return using((arena) {

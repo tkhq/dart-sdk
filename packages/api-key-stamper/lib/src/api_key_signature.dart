@@ -34,8 +34,8 @@ final class P256Signature extends ApiKeySignature {
 
 /// Stamp fields: SHA-256 of the public key (hex), signature (base64url, no
 /// padding).
-final class MlDsaSignature extends ApiKeySignature {
-  const MlDsaSignature({required this.publicKey, required this.bytes});
+final class MldsaSignature extends ApiKeySignature {
+  const MldsaSignature({required this.publicKey, required this.bytes});
 
   final Uint8List publicKey;
   final Uint8List bytes;
