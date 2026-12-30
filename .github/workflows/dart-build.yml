@@ -44,5 +44,8 @@ jobs:
             exit 1
           fi
 
+      - name: Analyze
+        run: make lint
+
       - name: Run tests
         run: make test
