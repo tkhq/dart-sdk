@@ -911,6 +911,19 @@ void generateTypesFromSwagger() {
     }
   }
 
+  // Auth proxy field types that the public spec doesn't define
+  // (e.g. v1ProxyEmailCustomizationParams).
+  final authDefs = (swaggerAuth['definitions'] as Map).cast<String, dynamic>();
+  final mergedDefs = {...authDefs, ...defs};
+  for (final key in _fieldRefsMissingFrom(authDefs, defs)) {
+    final def = (authDefs[key] as Map).cast<String, dynamic>();
+    if (def['type'] == 'string' && def['enum'] is List) {
+      out.write(generateEnumHelpers(key, (def['enum'] as List)));
+    } else {
+      out.write(generateClass(key.replaceAll(r'.', ''), def, mergedDefs));
+    }
+  }
+
   // ----- API TYPES -----
   out.writeln('// --- API shapes ---\n');
   out.write(generateApiTypes(swaggerMain, ""));
@@ -921,4 +934,38 @@ void generateTypesFromSwagger() {
   f.parent.createSync(recursive: true);
   f.writeAsStringSync(out.toString());
   stdout.writeln('Wrote ${f.path}');
+}
+
+/// Keys of [defs] that are used as field types somewhere in [defs] (directly
+/// or through another such type) but aren't defined in [known].
+List<String> _fieldRefsMissingFrom(
+  Map<String, dynamic> defs,
+  Map<String, dynamic> known,
+) {
+  final keyByName = {for (final k in defs.keys) k.replaceAll(r'.', ''): k};
+  final knownNames = {for (final k in known.keys) k.replaceAll(r'.', '')};
+  final found = <String>{};
+  final queue = [
+    for (final d in defs.values) (d as Map).cast<String, dynamic>()
+  ];
+  while (queue.isNotEmpty) {
+    for (final name in _fieldRefs(queue.removeLast())) {
+      final key = keyByName[name];
+      if (key == null || knownNames.contains(name) || !found.add(key)) continue;
+      queue.add((defs[key] as Map).cast<String, dynamic>());
+    }
+  }
+  return found.toList()..sort();
+}
+
+Iterable<String> _fieldRefs(Map<String, dynamic> def) sync* {
+  final props = (def['properties'] as Map?)?.cast<String, dynamic>() ?? {};
+  for (final prop in props.values) {
+    final schema = (prop as Map).cast<String, dynamic>();
+    final items = (schema['items'] as Map?)?.cast<String, dynamic>();
+    for (final s in [schema, if (items != null) items]) {
+      final ref = s[r'$ref'];
+      if (ref is String) yield refToName(ref);
+    }
+  }
 }

@@ -41637,6 +41637,30 @@ class v1WebhookSubscriptionParams {
   }
 }
 
+class v1ProxyEmailCustomizationParams {
+  /// Unique identifier for a given Email Template. If not specified, the default is the most recent Email Template.
+  final String? templateId;
+
+  const v1ProxyEmailCustomizationParams({
+    this.templateId,
+  });
+
+  factory v1ProxyEmailCustomizationParams.fromJson(Map<String, dynamic> json) {
+    final _templateId = json['templateId'] as String?;
+    return v1ProxyEmailCustomizationParams(
+      templateId: _templateId,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final _json = <String, dynamic>{};
+    if (templateId != null) {
+      _json['templateId'] = templateId;
+    }
+    return _json;
+  }
+}
+
 // --- API shapes ---
 
 class TGetActivePoliciesResponse {
