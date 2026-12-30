@@ -8,7 +8,7 @@ import 'package:turnkey_api_key_stamper/turnkey_api_key_stamper.dart';
 import 'package:turnkey_crypto/turnkey_crypto.dart' show generateP256KeyPair;
 import 'package:turnkey_encoding/turnkey_encoding.dart';
 
-// Same vector as the Kotlin and Swift SDKs (see mldsa44_test.dart).
+// Same vector as the Kotlin and Swift SDKs.
 const _seedHex =
     '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f';
 const _keyId =
@@ -27,12 +27,10 @@ ApiKeyStamper _mlDsaStamper({String? publicKey, String? privateKey}) =>
       ),
     );
 
-/// Decodes the base64url `X-Stamp` value into its JSON fields.
 Map<String, dynamic> _decodeStamp(String value) =>
     jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(value))))
         as Map<String, dynamic>;
 
-/// Decodes the stamp's base64url `signature` field into raw bytes.
 Uint8List _signatureBytes(Map<String, dynamic> stamp) {
   final encoded = stamp['signature'] as String;
   return base64Url.decode(base64Url.normalize(encoded));

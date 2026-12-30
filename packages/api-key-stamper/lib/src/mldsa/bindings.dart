@@ -1,8 +1,6 @@
-/// Raw FFI declarations for the C functions in `src/turnkey_mldsa.h`.
+/// Bindings for src/turnkey_mldsa.h. Use native.dart instead of calling these.
 ///
-/// The native library is built by `hook/build.dart`, whose `assetName` must
-/// match this file's path (`src/mldsa/bindings.dart`). Do not call these
-/// directly; use `native.dart`, which checks lengths and manages memory.
+/// This file's path must match `assetName` in hook/build.dart.
 library;
 
 import 'dart:ffi';

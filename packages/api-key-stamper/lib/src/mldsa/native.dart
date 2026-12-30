@@ -1,8 +1,4 @@
-/// ML-DSA-44 on platforms with `dart:ffi` (iOS, Android, macOS, Linux,
-/// Windows), backed by the vendored mldsa-native C library.
-///
-/// The expanded secret key never leaves C: every call passes the 32-byte seed
-/// and the C side derives, uses and zeroes the secret key.
+/// ML-DSA-44 via the mldsa-native C library (see src/shim.c).
 library;
 
 import 'dart:ffi';
@@ -18,7 +14,6 @@ const int _rndBytes = 32;
 
 final Random _random = Random.secure();
 
-/// Derives the ML-DSA-44 public key for a 32-byte [seed].
 Uint8List publicKey(Uint8List seed) {
   _requireLength('seed', seed, mlDsa44SeedBytes);
   return using((arena) {
@@ -36,10 +31,7 @@ Uint8List publicKey(Uint8List seed) {
   });
 }
 
-/// Signs [message] (pure ML-DSA, empty context) with the key for [seed].
-///
-/// Signing is hedged: fresh randomness from [Random.secure] is mixed in, so
-/// signing the same message twice gives different, equally valid signatures.
+/// Hedged signing with an empty context.
 MlDsa44Signed sign(Uint8List message, Uint8List seed) {
   final rnd = Uint8List(_rndBytes);
   for (var i = 0; i < _rndBytes; i++) {
@@ -52,8 +44,7 @@ MlDsa44Signed sign(Uint8List message, Uint8List seed) {
   }
 }
 
-/// Like [sign], but with caller-supplied randomness. For tests only: real
-/// callers must use [sign] so every signature gets fresh randomness.
+/// Tests only. Use [sign] everywhere else.
 MlDsa44Signed signWithRnd(Uint8List message, Uint8List seed, Uint8List rnd) {
   _requireLength('seed', seed, mlDsa44SeedBytes);
   _requireLength('rnd', rnd, _rndBytes);
@@ -86,8 +77,6 @@ MlDsa44Signed signWithRnd(Uint8List message, Uint8List seed, Uint8List rnd) {
   });
 }
 
-/// Returns true only if [signature] is a valid ML-DSA-44 signature over
-/// [message] (empty context) for [publicKey]. Wrong lengths return false.
 bool verify(
   Uint8List signature, {
   required Uint8List message,
@@ -115,8 +104,7 @@ void _requireLength(String name, Uint8List bytes, int expected) {
   }
 }
 
-/// Copies [bytes] into arena-owned native memory. Allocates at least one byte
-/// so an empty message still gets a valid pointer.
+// At least one byte so an empty message still gets a valid pointer.
 Pointer<Uint8> _copyIn(Arena arena, Uint8List bytes) {
   final ptr = arena<Uint8>(max(bytes.length, 1));
   ptr.asTypedList(bytes.length).setAll(0, bytes);

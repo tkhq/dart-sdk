@@ -1,6 +1,4 @@
-/// ML-DSA-44 for the rest of the package. Import this file, not `native.dart`
-/// or `web.dart`: the compiler picks `native.dart` where `dart:ffi` exists and
-/// `web.dart` otherwise.
+/// Import this instead of native.dart or web.dart.
 library;
 
 export 'common.dart';

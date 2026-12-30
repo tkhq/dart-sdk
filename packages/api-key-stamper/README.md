@@ -29,26 +29,21 @@ final data = await client.getWhoami(
 );
 ```
 
-## ML-DSA-44 API keys
+## ML-DSA-44 keys
 
-API keys default to P-256. To stamp with a post-quantum ML-DSA-44 key, pass
-`algorithm`:
+Pass `algorithm` to stamp with an ML-DSA-44 key. The private key is the 32-byte
+seed in hex.
 
 ```dart
 final stamper = ApiKeyStamper(
   ApiKeyStamperConfig(
-    apiPublicKey: '<1312-byte public key, hex>',
-    apiPrivateKey: '<32-byte seed, hex>',
+    apiPublicKey: '...',
+    apiPrivateKey: '...',
     algorithm: ApiKeyAlgorithm.mlDsa44,
   ),
 );
 ```
 
-ML-DSA-44 keys can only `stamp`; `sign` supports P-256 keys only.
-
-### Platform support
-
-ML-DSA-44 uses the [mldsa-native](https://github.com/pq-code-package/mldsa-native)
-C library, compiled by this package's build hook. It works on iOS, Android,
-macOS, Linux and Windows. On web, stamping with an ML-DSA-44 key throws
-`UnsupportedError`. P-256 keys work on every platform.
+ML-DSA-44 keys support `stamp` but not `sign`. They use the
+[mldsa-native](https://github.com/pq-code-package/mldsa-native) C library,
+built by this package's build hook, and aren't supported on web.

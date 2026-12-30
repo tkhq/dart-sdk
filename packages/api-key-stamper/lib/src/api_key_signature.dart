@@ -5,24 +5,17 @@ import 'package:crypto/crypto.dart';
 
 import 'api_key_algorithm.dart';
 
-/// A signature produced by an API key, plus how it is written into the
-/// `X-Stamp` JSON.
 sealed class ApiKeySignature {
   const ApiKeySignature();
 
   ApiKeyAlgorithm get algorithm;
 
-  /// The value of the stamp's `publicKey` field.
   String stampPublicKey();
 
-  /// The value of the stamp's `signature` field.
   String stampSignature();
 }
 
-/// A DER-encoded ECDSA signature over the SHA-256 digest of the request body.
-///
-/// The stamp carries the compressed public key and the DER signature, both in
-/// hex.
+/// Stamp fields: compressed public key (hex), DER signature (hex).
 final class P256Signature extends ApiKeySignature {
   const P256Signature({required this.publicKeyHex, required this.derHex});
 
@@ -39,10 +32,8 @@ final class P256Signature extends ApiKeySignature {
   String stampSignature() => derHex;
 }
 
-/// A raw ML-DSA-44 signature over the request body.
-///
-/// The stamp carries the hex SHA-256 of the raw public key and the unpadded
-/// base64url signature.
+/// Stamp fields: SHA-256 of the public key (hex), signature (base64url, no
+/// padding).
 final class MlDsaSignature extends ApiKeySignature {
   const MlDsaSignature({required this.publicKey, required this.bytes});
 

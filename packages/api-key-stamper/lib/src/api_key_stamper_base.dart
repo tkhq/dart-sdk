@@ -14,7 +14,6 @@ class ApiKeyStamperConfig {
   /// The private key in hex. For [ApiKeyAlgorithm.mlDsa44], the 32-byte seed.
   final String apiPrivateKey;
 
-  /// Defaults to [ApiKeyAlgorithm.p256].
   final ApiKeyAlgorithm algorithm;
 
   ApiKeyStamperConfig({
@@ -36,10 +35,6 @@ class ApiKeyStamper implements TStamper {
       apiPrivateKey = config.apiPrivateKey,
       algorithm = config.algorithm;
 
-  /// Signs [content] and returns the `X-Stamp` header.
-  ///
-  /// P-256 signs the SHA-256 digest of [content]. ML-DSA-44 signs the raw
-  /// [content].
   @override
   Future<TStamp> stamp(String content) async {
     final ApiKeySignature signature = switch (algorithm) {
@@ -61,9 +56,7 @@ class ApiKeyStamper implements TStamper {
     );
   }
 
-  /// Signs [content] with a P-256 API key.
-  ///
-  /// Only P-256 is supported; ML-DSA-44 keys can only [stamp].
+  /// P-256 only.
   Future<String> sign(String content, SignatureFormat format) async {
     if (algorithm != ApiKeyAlgorithm.p256) {
       throw Exception(

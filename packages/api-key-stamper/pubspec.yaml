@@ -17,12 +17,10 @@ dependencies:
   turnkey_http: ^2.0.0
   turnkey_encoding: ^0.1.1
   turnkey_crypto: ^0.2.0
-  # Build hook: compiles the vendored mldsa-native C (see hook/build.dart).
-  code_assets: ^2.2.0
-  hooks: ^2.2.0
-  native_toolchain_c: ^0.19.5
-  # Native memory allocation for the ML-DSA FFI wrapper (lib/src/mldsa/).
-  ffi: ^2.1.0
+  code_assets: 1.2.1
+  hooks: 2.0.2
+  native_toolchain_c: 0.19.2
+  ffi: 2.2.0
 
 dev_dependencies:
   flutter_test:

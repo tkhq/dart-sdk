@@ -50,7 +50,6 @@ String signWithApiKey(
   }
 }
 
-/// Signs [content] with a P-256 API key for an `X-Stamp` header.
 P256Signature p256StampSignature({
   required String publicKey,
   required String privateKey,

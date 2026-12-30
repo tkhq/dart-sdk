@@ -5,17 +5,10 @@ import 'package:turnkey_encoding/turnkey_encoding.dart';
 import 'api_key_signature.dart';
 import 'mldsa/mldsa44.dart' as mldsa44;
 
-/// The header name for API key stamps.
 const String apiKeyStampHeaderName = 'X-Stamp';
 
 final RegExp _hex = RegExp(r'^[0-9a-fA-F]+$');
 
-/// Returns the `X-Stamp` header value for [signature]: the stamp JSON,
-/// base64url-encoded without padding.
-///
-/// P-256 signatures are ECDSA over the SHA-256 digest of the request body,
-/// DER-encoded. ML-DSA-44 signatures are the raw signature over the request
-/// body, and the stamp's `publicKey` is the hex SHA-256 of the raw public key.
 String apiKeyStampValue(ApiKeySignature signature) {
   _validate(signature);
   final stamp = {
@@ -51,7 +44,6 @@ void _validate(ApiKeySignature signature) {
   }
 }
 
-/// A compressed P-256 key: 66 hex characters starting with 02 or 03.
 bool _isCompressedP256(String hex) =>
     hex.length == 66 &&
     (hex.startsWith('02') || hex.startsWith('03')) &&
